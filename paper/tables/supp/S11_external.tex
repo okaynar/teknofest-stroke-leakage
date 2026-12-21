@@ -1,0 +1,22 @@
+\begin{table}[H]
+\caption{Additional external metrics (mean of 15 runs, temperature-scaled). León: balanced accuracy, sensitivity for ischaemia and haemorrhage, patient-level macro-F1. RSNA and AISD: specificity, rate of predicting the class that the set does not contain (other-class alarm), and patient-level AUROC or sensitivity.\label{tab:s_ext}}
+\scriptsize
+\begin{tabularx}{\textwidth}{Xcccccccccc}
+\toprule
+& \multicolumn{4}{c}{León} & \multicolumn{3}{c}{RSNA ICH} & \multicolumn{3}{c}{AISD} \\ \cmidrule(lr){2-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Model & Bal. acc. & Sens. isch. & Sens. haem. & Patient F1 & Spec. & Alarm & Patient AUROC & Spec. & Alarm & Patient sens. \\
+\midrule
+MaxViT-T & 0.662 & 0.521 & 0.696 & 0.366 & 0.962 & 0.155 & 0.890 & 0.933 & 0.029 & 0.538 \\
+ConvNeXtV2-T & 0.675 & 0.580 & 0.685 & 0.387 & 0.965 & 0.165 & 0.890 & 0.934 & 0.020 & 0.540 \\
+ViT-S/16 & 0.657 & 0.507 & 0.674 & 0.363 & 0.962 & 0.155 & 0.878 & 0.943 & 0.030 & 0.498 \\
+Swin-T & 0.667 & 0.536 & 0.670 & 0.423 & 0.965 & 0.160 & 0.890 & 0.910 & 0.024 & 0.633 \\
+CoAtNet-0 & 0.683 & 0.543 & 0.715 & 0.398 & 0.972 & 0.181 & 0.889 & 0.941 & 0.017 & 0.551 \\
+CAFormer-S18 & 0.686 & 0.555 & 0.692 & 0.417 & 0.968 & 0.136 & 0.895 & 0.926 & 0.020 & 0.637 \\
+DeiT~III-S & 0.652 & 0.556 & 0.637 & 0.343 & 0.961 & 0.199 & 0.875 & 0.930 & 0.029 & 0.591 \\
+EfficientNetV2-S & 0.604 & 0.394 & 0.644 & 0.317 & 0.962 & 0.132 & 0.891 & 0.950 & 0.029 & 0.447 \\
+MambaVision-T & 0.673 & 0.559 & 0.692 & 0.364 & 0.961 & 0.137 & 0.891 & 0.932 & 0.027 & 0.588 \\
+DINOv2-S/14 & 0.671 & 0.591 & 0.660 & 0.356 & 0.970 & 0.144 & 0.890 & 0.931 & 0.026 & 0.621 \\
+ResNet-50 & 0.609 & 0.402 & 0.631 & 0.381 & 0.973 & 0.124 & 0.873 & 0.919 & 0.018 & 0.569 \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,59 @@
+\scriptsize
+\begin{longtable}{p{0.5cm}p{4.6cm}p{1.3cm}p{7.2cm}}
+\caption{CLAIM 2024 checklist (Tejani et al., 2024). Section and page numbers refer to the main manuscript.\label{tab:s_claim}}\\
+\toprule
+No. & Item & Reported & Location / explanation \\
+\midrule
+\endfirsthead
+\toprule
+No. & Item & Reported & Location / explanation \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & Identification as a study of AI methodology & Yes & Title; Abstract (p.~1) \\
+2 & Summary of study design, methods, results and conclusions & Yes & Abstract (p.~1): public data sets, slice-level grouped CV, external testing, main results; data/code availability in the Data Availability Statement \\
+3 & Scientific and/or clinical background, intended use & Yes & Section 1 (pp.~1--3); Section 2 (pp.~3--6) \\
+4 & Study aims, objectives and hypotheses & Yes & Section 1, contribution list (pp.~2--3) \\
+5 & Prospective or retrospective study & Yes & Retrospective analysis of public data sets; Institutional Review Board Statement (p.~21) \\
+6 & Study goal & Yes & Section 1 (pp.~2--3): benchmarking of slice-level three-class classification and of evaluation protocols \\
+7 & Data sources & Yes & Section 3.1 (pp.~6--8); Section 3.8 (pp.~10--11); Data Availability Statement \\
+8 & Inclusion and exclusion criteria & Yes & Section 3.1 (exact duplicates, mixed and competition-excluded test slices); Section 3.8 (near-empty and CT-invisible slices); Figure~2 \\
+9 & Data preprocessing & Yes & Section 3.2 (p.~8); Section 3.8; Table~S3 \\
+10 & Selection of data subsets & Yes & Section 3.1 (official, clean and 287-slice test subsets); Section 3.8 (RSNA subset of 600 patients) \\
+11 & De-identification methods & Yes & Data were anonymised by the providers before release (Sections 1 and 3.1); no further de-identification was required \\
+12 & How missing data were handled & Yes & Section 3.1: three Test2 slices without a PNG export were excluded from the main analysis and reported separately (Table~S2) \\
+13 & Image acquisition protocol & Yes (partial) & Section 3.3 (DICOM fields used for scanner signatures); Results 4.1 and Figure~S3 (slice thickness). Full acquisition protocols are not part of the public releases \\
+14 & Method used to obtain the reference standard & Yes & Section 3.1 (official labels; test subtypes from overlay colours); Section 3.8 (external label mappings) \\
+15 & Rationale for choosing the reference standard & Yes & Sections 3.1 and 3.8; limitations of derived and MRI-based labels in Section 5.6 (p.~20) \\
+16 & Source of reference standard annotations & Yes & Section 1 and 3.1: annotation by seven radiologists for TEKNOFEST-2021 (Koç et al., 2022); external annotations as released by their providers (Section 3.8) \\
+17 & Annotation of test set & Yes & Section 3.1: official binary answers and overlay colours; seven uncoloured stroke slices labelled ischaemia; sensitivity analysis in Section 4.4 \\
+18 & Inter- and intrarater variability & No & Not reported in the public releases; no re-annotation was performed (Section 5.6) \\
+19 & How data were assigned to partitions & Yes & Section 3.3 (pp.~8--9): stratified group five-fold CV, inner split, grouping levels; Figure~1 \\
+20 & Level at which partitions are disjoint & Yes & Section 3.3: near-duplicate groups (G1); patient identifiers unavailable, bounded with scanner signatures and an RSNA simulation; Section 5.6 \\
+21 & Intended sample size & Yes & Test set size fixed by the official release (Section 3.1); no power calculation was possible \\
+22 & Detailed description of model & Yes & Section 3.4 and Table~3: published architectures with a new three-class head \\
+23 & Software libraries, frameworks and packages & Yes & Section 3.10 (PyTorch 2.6, timm 1.0.30, Apptainer, NVIDIA A100) \\
+24 & Initialization of model parameters & Yes & Section 3.4 and Table~3 (pretrained checkpoints); Section 3.5 (A5 pretraining sources) \\
+25 & Details of training approach & Yes & Section 3.4 (pp.~9--10): augmentation, optimiser, learning rates, schedule, loss, early stopping \\
+26 & Method of selecting the final model & Yes & Section 3.4: checkpoint chosen on the inner split; no selection on test data; optimism of alternatives quantified (A2, Tables~S7--S8) \\
+27 & Ensembling techniques & Yes & Section 3.7: mean of the temperature-scaled probabilities of the five fold models per seed \\
+28 & Metrics of model performance & Yes & Sections 3.6 and 3.7 (p.~10); comparison with published results in Table~1 and Section 4.4 \\
+29 & Statistical measures of significance and uncertainty & Yes & Section 3.7: corrected resampled $t$-test with Holm correction, Bayesian correlated $t$-test, Friedman/Nemenyi, bootstrap CIs \\
+30 & Robustness or sensitivity analysis & Yes & Sections 3.5 and 4.2--4.4 (protocols, ablations, test subsets, seven uncoloured slices); Section 4.6 and Table~S13 (harmonisation) \\
+31 & Methods for explainability or interpretability & Yes & Section 3.9 (p.~11): Grad-CAM, rollout, Chefer relevance; lesion overlap, deletion/insertion, weight randomisation \\
+32 & Evaluation on internal data & Yes & Sections 4.1 and 4.4 (pp.~11--14); Tables~4 and 6 \\
+33 & Testing on external data & Yes & Sections 3.8 and 4.6 (pp.~10--16); Table~7 \\
+34 & Clinical trial registration & NA & Not a clinical trial \\
+35 & Numbers of patients or examinations included and excluded & Yes & Figure~2; Table~2; Section 3.1 (slice counts; patient counts are not available for TEKNOFEST-2021) \\
+36 & Demographic and clinical characteristics per partition & No & The public releases contain no demographic or clinical information (Section 5.6) \\
+37 & Performance metrics and statistical uncertainty & Yes & Tables~4--7; Sections 4.1--4.6 \\
+38 & Estimates of diagnostic performance and their precision & Yes & Tables~6 and 7 (bootstrap 95\% CIs, AUROC); Figure~5 (calibration); Test1 binary sensitivity and specificity (Section 4.4) \\
+39 & Failure analysis of incorrectly classified cases & Yes & Section 4.1 (error analysis by class, lesion area, slice thickness, matrix size); Figure~S2; misclassified examples in Figure~8 \\
+40 & Study limitations & Yes & Section 5.6 (p.~20) \\
+41 & Implications for practice, intended use & Yes & Sections 5.1 and 5.7; Section 6 (p.~20) \\
+42 & Reference to full study protocol or technical details & Yes & Supplementary Materials; code repository (Data Availability Statement) \\
+43 & Availability of software, trained model and/or data & Yes & Data Availability Statement (p.~21) \\
+44 & Sources of funding and role of funders & Yes & Funding statement (p.~21): no external funding \\
+\end{longtable}
+\normalsize

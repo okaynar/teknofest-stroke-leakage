@@ -1,0 +1,19 @@
+\begin{table}[H]
+\caption{Simulation on RSNA ICH slices with true patient identifiers: cross-validated macro-F1 under random slices (G0), near-duplicate groups (G1) and patient grouping; $\Delta$ = first $-$ second protocol.\label{tab:s_rsna}}
+\scriptsize
+\begin{tabularx}{\textwidth}{llccccc}
+\toprule
+Comparison & Model & First & Second & $\Delta$ & 95\% CI & $p$ \\
+\midrule
+G0 vs. G1 & ConvNeXtV2-T & 0.848 & 0.852 & -0.003 & [-0.051, +0.044] & 0.884 \\
+G0 vs. G1 & DeiT~III-S & 0.846 & 0.846 & +0.000 & [-0.025, +0.026] & 0.978 \\
+G0 vs. G1 & MambaVision-T & 0.847 & 0.856 & -0.009 & [-0.048, +0.030] & 0.629 \\
+G0 vs. patient & ConvNeXtV2-T & 0.848 & 0.834 & +0.015 & [-0.029, +0.058] & 0.481 \\
+G0 vs. patient & DeiT~III-S & 0.846 & 0.821 & +0.025 & [-0.007, +0.057] & 0.113 \\
+G0 vs. patient & MambaVision-T & 0.847 & 0.829 & +0.017 & [-0.013, +0.048] & 0.238 \\
+G1 vs. patient & ConvNeXtV2-T & 0.852 & 0.834 & +0.018 & [-0.043, +0.079] & 0.541 \\
+G1 vs. patient & DeiT~III-S & 0.846 & 0.821 & +0.025 & [+0.000, +0.049] & 0.048 \\
+G1 vs. patient & MambaVision-T & 0.856 & 0.829 & +0.026 & [+0.001, +0.052] & 0.044 \\
+\bottomrule
+\end{tabularx}
+\end{table}

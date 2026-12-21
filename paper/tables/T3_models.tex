@@ -1,0 +1,21 @@
+\begin{table}[H]
+\caption{Architectures, pretrained checkpoints (timm or Hugging Face identifiers) and base learning rates.\label{tab:models}}
+\footnotesize
+\begin{tabularx}{\textwidth}{llXl}
+\toprule
+Model & Family & Checkpoint & LR \\
+\midrule
+ResNet-50 & CNN & \texttt{resnet50.a1\_in1k} & 1e$-$4 \\
+EfficientNetV2-S & CNN & \texttt{tf\_efficientnetv2\_s.in21k\_ft\_in1k} & 1e$-$4 \\
+ConvNeXtV2-T & CNN & \texttt{convnextv2\_tiny.fcmae\_ft\_in22k\_in1k} & 1e$-$4 \\
+CoAtNet-0 & Hybrid & \texttt{coatnet\_0\_rw\_224.sw\_in1k} & 1e$-$4 \\
+MaxViT-T & Hybrid & \texttt{maxvit\_tiny\_tf\_224.in1k} & 1e$-$4 \\
+CAFormer-S18 & Hybrid & \texttt{caformer\_s18.sail\_in22k\_ft\_in1k} & 1e$-$4 \\
+MambaVision-T & Hybrid & \texttt{nvidia/MambaVision-T-1K} & 1e$-$4 \\
+ViT-S/16 & Transformer & \texttt{vit\_small\_patch16\_224.augreg\_in21k\_ft\_in1k} & 5e$-$5 \\
+DeiT~III-S & Transformer & \texttt{deit3\_small\_patch16\_224.fb\_in22k\_ft\_in1k} & 5e$-$5 \\
+Swin-T & Transformer & \texttt{swin\_tiny\_patch4\_window7\_224.ms\_in22k\_ft\_in1k} & 5e$-$5 \\
+DINOv2-S/14 & Transformer & \texttt{vit\_small\_patch14\_reg4\_dinov2.lvd142m} & 5e$-$5 \\
+\bottomrule
+\end{tabularx}
+\end{table}

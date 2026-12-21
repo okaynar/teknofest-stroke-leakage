@@ -1,0 +1,16 @@
+\begin{table}[H]
+\caption{Slice counts per dataset (TEKNOFEST-2021; RSNA ICH external subset) and class after exclusions. External counts exclude near-empty slices (head content $<$5\% of the image: León 561, RSNA 154, AISD 100); AISD additionally excludes 329 lesion slices without a CT-visible infarct, which are analysed separately.\label{tab:data}}
+\small
+\begin{tabularx}{\textwidth}{Xlrrrr}
+\toprule
+Dataset & Role & $n$ & No stroke & Ischaemia & Haemorrhage \\
+\midrule
+TEKNOFEST train & CV development & 6630 & 4426 & 1130 & 1074 \\
+TEKNOFEST test & test, main & 295 & 130 & 84 & 81 \\
+TEKNOFEST test & test, all 298 & 298 & 130 & 86 & 82 \\
+León NCCT & external & 7309 & 5818 & 1052 & 439 \\
+RSNA ICH & external, binary & 3846 & 1846 & -- & 2000 \\
+AISD & external, binary & 10381 & 6591 & 3790 & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,837 @@
+% references.bib -- Journal of Imaging manuscript
+% Every entry below was resolved on 21 Dec 2026 against OpenAlex (resolve_references / get_work)
+% and, where indexed, PubMed (PMID metadata); DOIs, titles, years and first authors match.
+% Volumes/pages are given only where a database record or the publisher PDF states them.
+% Excluded as unverifiable or off-topic: Uyar 2026 preprint (no resolvable record),
+% Han 2023 (off-topic), timm citation via Zenodo kept as software record.
+
+%% ---------------- Dataset and clinical context ----------------
+@article{koc2022teknofest,
+  author  = {Ko{\c{c}}, Ural and Ak{\c{c}}ap{\i}nar Sezer, Ebru and {\"O}zkaya, Ya{\c{s}}ar Alper and Yarbay, Yasin and Tayda{\c{s}}, Onur and Ayy{\i}ld{\i}z, Veysel Atilla and others},
+  title   = {Artificial Intelligence in Healthcare Competition ({TEKNOFEST}-2021): Stroke Data Set},
+  journal = {Eurasian J. Med.},
+  year    = {2022},
+  volume  = {54},
+  number  = {3},
+  pages   = {248--258},
+  doi     = {10.5152/eurasianjmed.2022.22096}
+}
+@article{gbd2024stroke,
+  author  = {{GBD 2021 Stroke Risk Factor Collaborators}},
+  title   = {Global, regional, and national burden of stroke and its risk factors, 1990--2021: a systematic analysis for the {Global Burden of Disease Study} 2021},
+  journal = {Lancet Neurol.},
+  year    = {2024},
+  volume  = {23},
+  number  = {10},
+  pages   = {973--1003},
+  doi     = {10.1016/S1474-4422(24)00369-7}
+}
+@article{koska2023review,
+  author  = {Koska, {\.I}lker {\"O}zg{\"u}r and Selver, Alper},
+  title   = {Artificial Intelligence in Stroke Imaging: A Comprehensive Review},
+  journal = {Eurasian J. Med.},
+  year    = {2023},
+  volume  = {55},
+  number  = {1},
+  pages   = {91--97},
+  doi     = {10.5152/eurasianjmed.2023.23347}
+}
+@article{besler2025competitions,
+  author  = {Be{\c{s}}ler, Muhammed Said and Ko{\c{c}}, Ural},
+  title   = {Systematic review of artificial intelligence competitions in radiology: a focus on design, evaluation, and trends},
+  journal = {Diagn. Interv. Radiol.},
+  year    = {2026},
+  volume  = {32},
+  number  = {2},
+  pages   = {164--170},
+  doi     = {10.4274/dir.2025.243152}
+}
+@article{chilamkurthy2018,
+  author  = {Chilamkurthy, Sasank and Ghosh, Rohit and Tanamala, Swetha and Biviji, Mustafa and Campeau, Norbert G. and Venugopal, Vasantha Kumar and Mahajan, Vidur and Rao, Pooja and Warier, Prashant},
+  title   = {Deep learning algorithms for detection of critical findings in head {CT} scans: a retrospective study},
+  journal = {Lancet},
+  year    = {2018},
+  volume  = {392},
+  number  = {10162},
+  pages   = {2388--2396},
+  doi     = {10.1016/S0140-6736(18)31645-3}
+}
+@article{flanders2020rsna,
+  author  = {Flanders, Adam E. and Prevedello, Luciano M. and Shih, George and others},
+  title   = {Construction of a Machine Learning Dataset through Collaboration: The {RSNA} 2019 Brain {CT} Hemorrhage Challenge},
+  journal = {Radiol. Artif. Intell.},
+  year    = {2020},
+  volume  = {2},
+  number  = {3},
+  pages   = {e190211},
+  doi     = {10.1148/ryai.2020190211}
+}
+@inproceedings{liang2021aisd,
+  author    = {Liang, Kongming and Han, Kai and Li, Xiuli and Cheng, Xiaoqing and Li, Yiming and others},
+  title     = {Symmetry-Enhanced Attention Network for Acute Ischemic Infarct Segmentation with Non-contrast {CT} Images},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2021},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {12907},
+  publisher = {Springer},
+  year      = {2021},
+  doi       = {10.1007/978-3-030-87234-2_41}
+}
+@misc{teruelo2026leondata,
+  author       = {Teruelo Diaz, Rebeca and Beltr{\'a}n Rodr{\'i}guez, Iria and Vigil, Miguel and Villanueva Balsera, Joaqu{\'i}n Manuel},
+  title        = {A multi-class, image-level labeled dataset of baseline non-contrast head computed tomography for stroke triage},
+  howpublished = {Zenodo dataset},
+  year         = {2026},
+  doi          = {10.5281/zenodo.21162780}
+}
+@article{teruelo2026agts,
+  author  = {Teruelo Diaz, Rebeca and Vigil Berrocal, Miguel A. and Beltr{\'a}n Rodr{\'i}guez, Iria and Rodr{\'i}guez Montequ{\'i}n, Vicente},
+  title   = {{AGTS-Net}: Anatomically Guided Two-Stage Network for Actionable Stroke Classification in Complete {NCCT} Studies},
+  journal = {Bioengineering},
+  year    = {2026},
+  volume  = {13},
+  number  = {7},
+  pages   = {827},
+  doi     = {10.3390/bioengineering13070827}
+}
+
+%% ---------------- Stroke CT / TEKNOFEST deep learning ----------------
+@article{karatas2022,
+  author  = {Karata{\c{s}}, Ali Fatih and Do{\u{g}}an, Vakkas and K{\i}l{\i}{\c{c}}, Volkan},
+  title   = {Beyin Bilgisayarl{\i} Tomografi G{\"o}r{\"u}nt{\"u}lerinde Yapay Zeka Tabanl{\i} Beyin Damar Hastal{\i}klar{\i} Tespiti},
+  journal = {Eur. J. Sci. Technol.},
+  year    = {2022},
+  volume  = {41},
+  pages   = {175--182},
+  doi     = {10.31590/ejosat.1176648}
+}
+@article{uckun2023,
+  author  = {U{\c{c}}kun, Simge and A{\u{g}}ral{\i}, Mahmut and K{\i}l{\i}{\c{c}}, Volkan},
+  title   = {Deep Learning-Based Ischemic Stroke Segmentation on Brain Computed Tomography Images},
+  journal = {Eur. J. Sci. Technol.},
+  year    = {2023},
+  volume  = {50},
+  pages   = {105--112},
+  doi     = {10.31590/ejosat.1258247}
+}
+@article{polat2023,
+  author  = {Polat, {\"O}zlem and Kartal, Mustafa Said},
+  title   = {Derin {\"o}{\u{g}}renme ile pencere ayarl{\i} g{\"o}r{\"u}nt{\"u}ler kullan{\i}larak beyin inme segmentasyon performans{\i}n{\i}n geli{\c{s}}tirilmesi},
+  journal = {G{\"u}m{\"u}{\c{s}}hane {\"U}niv. Fen Bilim. Enst. Derg.},
+  year    = {2023},
+  volume  = {13},
+  number  = {4},
+  pages   = {1094--1109},
+  doi     = {10.17714/gumusfenbil.1319024}
+}
+@article{koska2024,
+  author  = {Koska, {\.I}lker {\"O}zg{\"u}r and Koska, {\c{C}}a{\u{g}}an and Fernandes, Antonio},
+  title   = {Automatic stroke classification: Domain knowledge injection augmented transfer learning approach},
+  journal = {Anadolu Klin. T{\i}p Bilim. Derg.},
+  year    = {2024},
+  volume  = {29},
+  number  = {3},
+  pages   = {260--267},
+  doi     = {10.21673/anadoluklin.1379589}
+}
+@article{yelken2025,
+  author  = {Yelken, Erdem and Ceylan, Murat},
+  title   = {Stroke Classification in Brain Computed Tomography Images Using Vision Transformers and {GAN}-based Data Augmentation},
+  journal = {F{\i}rat {\"U}niv. M{\"u}h. Bilim. Derg.},
+  year    = {2025},
+  volume  = {37},
+  number  = {1},
+  pages   = {387--400},
+  doi     = {10.35234/fumbd.1598597}
+}
+@article{uygun2025,
+  author  = {Uygun, B{\"u}{\c{s}}ra and Demirhan, Ay{\c{s}}e},
+  title   = {Improving Stroke Segmentation and Classification Performance Using a Goal-Oriented Deep Learning Framework},
+  journal = {Int. J. Imaging Syst. Technol.},
+  year    = {2025},
+  volume  = {35},
+  pages   = {e70147},
+  doi     = {10.1002/ima.70147}
+}
+@inproceedings{yanar2025siu,
+  author    = {Yanar, Erdem and Kutan, Furkan and Ayturan, Kubilay and Kutbay, U{\u{g}}urhan and Hardala{\c{c}}, F{\i}rat and others},
+  title     = {Comprehensive Comparison of Deep Learning Architectures for Stroke Classification from {CT} Images},
+  booktitle = {2025 33rd Signal Processing and Communications Applications Conference (SIU)},
+  publisher = {IEEE},
+  year      = {2025},
+  doi       = {10.1109/SIU66497.2025.11111984}
+}
+@article{aksoy2025,
+  author  = {Aksoy, Serra and Demircio{\u{g}}lu, P{\i}nar and B{\"o}{\u{g}}rek{\c{c}}i, {\.I}smail},
+  title   = {An Explainable {AI} Framework for Stroke Classification Based on {CT} Brain Images},
+  journal = {AI},
+  year    = {2025},
+  volume  = {6},
+  number  = {9},
+  pages   = {202},
+  doi     = {10.3390/ai6090202}
+}
+@article{ozcan2026,
+  author  = {{\"O}zcan, Ahmet Remzi},
+  title   = {A stable diffusion-based framework for multi-class stroke lesion segmentation in non-contrast brain {CT}},
+  journal = {PeerJ Comput. Sci.},
+  year    = {2026},
+  volume  = {12},
+  pages   = {e3823},
+  doi     = {10.7717/peerj-cs.3823}
+}
+@article{tran2026dynunet,
+  author  = {Tran, Ngoc Ly and Nguyen, Thi Thu Thuy and Ngo, Ba Hung and Choi, Tae Jong},
+  title   = {{DynU-Net}: Dynamic uncertainty-aware multi-task {U-Net} for joint lesion segmentation and classification in medical imaging},
+  journal = {J. Comput. Des. Eng.},
+  year    = {2026},
+  volume  = {13},
+  pages   = {109--132},
+  doi     = {10.1093/jcde/qwag069}
+}
+@article{jin2026,
+  author  = {Jin, Zehao and Xu, Shuzhen and Dong, Xiaojun and others},
+  title   = {Learning uncertainty fields for joint brain stroke diagnosis and intrinsic lesion localization in {CT} and {MRI}},
+  journal = {npj Digit. Med.},
+  year    = {2026},
+  volume  = {9},
+  pages   = {1010},
+  doi     = {10.1038/s41746-026-03458-9}
+}
+@article{tsafack2026,
+  author  = {Tsafack, Edouarde Assumpta and Jiazet, Etienne and Mboupda Pone, Justin Roger and Djimeli-Tsajio, Alain and Feudjio, Ghislain},
+  title   = {A lightweight hybrid feature extraction method for stroke segmentation, classification, and prediction in brain {CT} scans using multilayer perceptron},
+  journal = {Discov. Imaging},
+  year    = {2026},
+  volume  = {3},
+  pages   = {9},
+  doi     = {10.1007/s44352-026-00030-9}
+}
+@article{adegoke2026,
+  author  = {Adegoke, Sunday Oladimeji},
+  title   = {Segmenting haemorrhagic and ischaemic stroke on non-contrast head {CT} with a browser-deployable deep-learning model: Internal performance and failure on external hyperacute ischaemic stroke},
+  journal = {Int. J. Appl. Res.},
+  year    = {2026},
+  volume  = {12},
+  number  = {8},
+  pages   = {430--434},
+  doi     = {10.22271/allresearch.2026.v12.i8d.90926}
+}
+@incollection{ghosh2026convnext,
+  author    = {Ghosh, Amit Kumar and Akther, Mst Happy and Marjan, Shahriar and Mithu, Md. Monarul Islam},
+  title     = {High-Accuracy 3-Class Cerebral Stroke Detection Using {ConvNeXt}: An End-to-End Vision Pipeline},
+  booktitle = {Proceedings of the International Conference on Intelligent Data Analysis and Applications (IDAA 2025)},
+  series    = {Advances in Intelligent Systems Research},
+  publisher = {Atlantis Press},
+  year      = {2026},
+  doi       = {10.2991/978-94-6239-664-7_11}
+}
+@incollection{chowdhury2026,
+  author    = {Chowdhury, Mashuka Bashar and Mitu, Sadia Jannat},
+  title     = {{StrokeNetBench}: A Comparative Framework of Deep Architectures for Stroke Detection and Classification},
+  booktitle = {Proceedings of the International Conference on Intelligent Data Analysis and Applications (IDAA 2025)},
+  series    = {Advances in Intelligent Systems Research},
+  publisher = {Atlantis Press},
+  year      = {2026},
+  doi       = {10.2991/978-94-6239-664-7_10}
+}
+@inproceedings{adablanu2026,
+  author    = {Adablanu, Selorm and Barman, Utpal and Das, Dulumani},
+  title     = {Comparative Efficacy of Focal and Binary Cross-Entropy Loss in Handling Class Imbalance for Stroke {CT} Classification},
+  booktitle = {2026 Sixth International Conference on Advances in Electrical, Computing, Communications and Sustainable Technologies (ICAECT)},
+  publisher = {IEEE},
+  year      = {2026},
+  doi       = {10.1109/ICAECT68478.2026.11426059}
+}
+@article{papana2026,
+  author  = {Papana, Krishna Reddy and Bhavanam, S. Nagakishore and Midasala, Vasujadevi},
+  title   = {A Hybrid {Dn-CNN} and {Hough} Transform-Based Framework for Acute Ischemic Stroke Classification in {CT} Images},
+  journal = {Eng. Technol. Appl. Sci. Res.},
+  year    = {2026},
+  volume  = {16},
+  number  = {5},
+  pages   = {38721--38729},
+  doi     = {10.48084/etasr.18939}
+}
+@incollection{das2026strovigru,
+  author    = {Das, Subhajeet and Paul, Pritam and Bahadur, Rohit and Das, Sohan},
+  title     = {{Stro-VIGRU}: defining the vision recurrent-based baseline model for brain stroke classification},
+  booktitle = {Connecting Intelligence: Trends in Computation and Data Communication},
+  publisher = {CRC Press},
+  year      = {2026},
+  doi       = {10.1201/9781003773504-126}
+}
+@misc{ramos2026strokenext,
+  author       = {Ramos, Leo Thomas and Sappa, Angel D.},
+  title        = {{StrokeNeXt}: A Siamese-encoder Approach for Brain Stroke Classification in Computed Tomography Imagery},
+  howpublished = {arXiv:2602.15087},
+  year         = {2026},
+  doi          = {10.48550/arXiv.2602.15087}
+}
+@article{nishio2020,
+  author  = {Nishio, Mizuho and Koyasu, Sho and Noguchi, Shunjiro and Kiguchi, Takao and Nakatsu, Kanako and Akasaka, Thai and Yamada, Hiroki and Itoh, Kyo},
+  title   = {Automatic detection of acute ischemic stroke using non-contrast computed tomography and two-stage deep learning model},
+  journal = {Comput. Methods Programs Biomed.},
+  year    = {2020},
+  volume  = {196},
+  pages   = {105711},
+  doi     = {10.1016/j.cmpb.2020.105711}
+}
+@inproceedings{ngo2023ich,
+  author    = {Ngo, Dat T. and Nguyen, Thao Thi Bich and Nguyen, Hieu T. and Nguyen, Dung B. and Nguyen, Ha Q. and others},
+  title     = {Slice-level Detection of Intracranial Hemorrhage on {CT} Using Deep Descriptors of Adjacent Slices},
+  booktitle = {2023 IEEE Statistical Signal Processing Workshop (SSP)},
+  publisher = {IEEE},
+  year      = {2023},
+  doi       = {10.1109/SSP53291.2023.10207932}
+}
+@inproceedings{nemcek2020ich,
+  author    = {Nem{\v{c}}ek, Jakub and Jakub{\'i}{\v{c}}ek, Roman and Chmel{\'i}k, Ji{\v{r}}{\'i}},
+  title     = {Localization and Classification of Intracranial Hemorrhages in {CT} Data},
+  booktitle = {8th European Medical and Biological Engineering Conference (EMBEC 2020)},
+  publisher = {Springer},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-64610-3_86}
+}
+@misc{chagahi2025,
+  author       = {Hosseini Chagahi, Mehdi and Piran, Md. Jalil and Delfan, Niloufar and Moshiri, Behzad and Parikhan, Jaber Hatam},
+  title        = {Vision Transformer for Intracranial Hemorrhage Classification in {CT} Scans Using an Entropy-Aware Fuzzy Integral Strategy for Adaptive Scan-Level Decision Fusion},
+  howpublished = {arXiv:2503.08609},
+  year         = {2025},
+  doi          = {10.48550/arXiv.2503.08609}
+}
+@article{hussain2026,
+  author  = {Hussain, Sumaira and Jan, Salman and Aldhayan, Manal and others},
+  title   = {Lightweight deep learning framework for intracranial hemorrhage detection in brain {CT} scans},
+  journal = {Front. Med.},
+  year    = {2026},
+  volume  = {13},
+  pages   = {1804084},
+  doi     = {10.3389/fmed.2026.1804084}
+}
+
+%% ---------------- Leakage, validation, reporting ----------------
+@article{kapoor2023leakage,
+  author  = {Kapoor, Sayash and Narayanan, Arvind},
+  title   = {Leakage and the reproducibility crisis in machine-learning-based science},
+  journal = {Patterns},
+  year    = {2023},
+  volume  = {4},
+  number  = {9},
+  pages   = {100804},
+  doi     = {10.1016/j.patter.2023.100804}
+}
+@article{roberts2021pitfalls,
+  author  = {Roberts, Michael and Driggs, Derek and Thorpe, Matthew and others},
+  title   = {Common pitfalls and recommendations for using machine learning to detect and prognosticate for {COVID-19} using chest radiographs and {CT} scans},
+  journal = {Nat. Mach. Intell.},
+  year    = {2021},
+  volume  = {3},
+  number  = {3},
+  pages   = {199--217},
+  doi     = {10.1038/s42256-021-00307-0}
+}
+@inproceedings{rumala2023split,
+  author    = {Rumala, Dewinda Julianensi},
+  title     = {How You Split Matters: Data Leakage and Subject Characteristics Studies in Longitudinal Brain {MRI} Analysis},
+  booktitle = {Clinical Image-Based Procedures, Fairness of AI in Medical Imaging, and Ethical and Philosophical Issues in Medical Imaging},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2023},
+  doi       = {10.1007/978-3-031-45249-9_23}
+}
+@inproceedings{bussola2021tiles,
+  author    = {Bussola, Nicole and Marcolini, Alessia and Maggio, Valerio and Jurman, Giuseppe and Furlanello, Cesare},
+  title     = {{AI} Slipping on Tiles: Data Leakage in Digital Pathology},
+  booktitle = {Pattern Recognition. ICPR International Workshops and Challenges},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2021},
+  doi       = {10.1007/978-3-030-68763-2_13}
+}
+@article{yagis2021leakage,
+  author  = {Yagis, Ekin and Atnafu, Selamawet Workalemahu and Garc{\'i}a Seco de Herrera, Alba and others},
+  title   = {Effect of data leakage in brain {MRI} classification using {2D} convolutional neural networks},
+  journal = {Sci. Rep.},
+  year    = {2021},
+  volume  = {11},
+  number  = {1},
+  pages   = {22544},
+  doi     = {10.1038/s41598-021-01681-w}
+}
+@article{wen2020alzheimer,
+  author  = {Wen, Junhao and Thibeau-Sutre, Elina and D{\'i}az, Mauricio and Samper-Gonz{\'a}lez, Jorge and Routier, Alexandre and Bottani, Simona and Dormont, Didier and Durrleman, Stanley and Burgos, Ninon and Colliot, Olivier},
+  title   = {Convolutional neural networks for classification of {Alzheimer}'s disease: Overview and reproducible evaluation},
+  journal = {Med. Image Anal.},
+  year    = {2020},
+  volume  = {63},
+  pages   = {101694},
+  doi     = {10.1016/j.media.2020.101694}
+}
+@article{zech2018,
+  author  = {Zech, John R. and Badgeley, Marcus A. and Liu, Manway and Costa, Anthony B. and Titano, Joseph J. and Oermann, Eric Karl},
+  title   = {Variable generalization performance of a deep learning model to detect pneumonia in chest radiographs: A cross-sectional study},
+  journal = {PLoS Med.},
+  year    = {2018},
+  volume  = {15},
+  number  = {11},
+  pages   = {e1002683},
+  doi     = {10.1371/journal.pmed.1002683}
+}
+@article{varoquaux2022,
+  author  = {Varoquaux, Ga{\"e}l and Cheplygina, Veronika},
+  title   = {Machine learning for medical imaging: methodological failures and recommendations for the future},
+  journal = {npj Digit. Med.},
+  year    = {2022},
+  volume  = {5},
+  number  = {1},
+  pages   = {48},
+  doi     = {10.1038/s41746-022-00592-y}
+}
+@inproceedings{oakdenrayner2020,
+  author    = {Oakden-Rayner, Luke and Dunnmon, Jared and Carneiro, Gustavo and R{\'e}, Christopher},
+  title     = {Hidden stratification causes clinically meaningful failures in machine learning for medical imaging},
+  booktitle = {Proceedings of the ACM Conference on Health, Inference, and Learning},
+  year      = {2020},
+  pages     = {151--159},
+  doi       = {10.1145/3368555.3384468}
+}
+@article{yu2022external,
+  author  = {Yu, Alice C. and Mohajer, Bahram and Eng, John},
+  title   = {External Validation of Deep Learning Algorithms for Radiologic Diagnosis: A Systematic Review},
+  journal = {Radiol. Artif. Intell.},
+  year    = {2022},
+  volume  = {4},
+  number  = {3},
+  pages   = {e210064},
+  doi     = {10.1148/ryai.210064}
+}
+@article{kelly2019,
+  author  = {Kelly, Christopher J. and Karthikesalingam, Alan and Suleyman, Mustafa and Corrado, Greg and King, Dominic},
+  title   = {Key challenges for delivering clinical impact with artificial intelligence},
+  journal = {BMC Med.},
+  year    = {2019},
+  volume  = {17},
+  number  = {1},
+  pages   = {195},
+  doi     = {10.1186/s12916-019-1426-2}
+}
+@article{tejani2024claim,
+  author  = {Tejani, Ali S. and Klontzas, Michail E. and Gatti, Anthony A. and Mongan, John and Moy, Linda and Park, Seong Ho and Kahn, Charles E. and others},
+  title   = {Checklist for Artificial Intelligence in Medical Imaging ({CLAIM}): 2024 Update},
+  journal = {Radiol. Artif. Intell.},
+  year    = {2024},
+  volume  = {6},
+  number  = {4},
+  pages   = {e240300},
+  doi     = {10.1148/ryai.240300}
+}
+@misc{ahmad2026ild,
+  author       = {Ahmad, Adyan and Haleem, Arsalan and Khan, Asad and Aamir, Qurratulain and Saeed, Ahmad},
+  title        = {Data leakage and reported accuracy of deep learning for interstitial lung disease on computed tomography: a methodological systematic review},
+  howpublished = {Zenodo},
+  year         = {2026},
+  doi          = {10.5281/zenodo.24530645}
+}
+@misc{adeyemi2026addnet,
+  author       = {Adeyemi, Timothy Oluwapelumi},
+  title        = {{ADD-Net+}: A Leakage-Free and Explainable Deep Learning Framework for {Alzheimer}'s Disease Staging from {MRI}},
+  howpublished = {arXiv:2611.35032},
+  year         = {2026},
+  doi          = {10.48550/arXiv.2611.35032}
+}
+
+%% ---------------- Statistics ----------------
+@article{nadeau2003,
+  author  = {Nadeau, Claude and Bengio, Yoshua},
+  title   = {Inference for the Generalization Error},
+  journal = {Mach. Learn.},
+  year    = {2003},
+  volume  = {52},
+  number  = {3},
+  pages   = {239--281},
+  doi     = {10.1023/A:1024068626366}
+}
+@article{benavoli2017,
+  author  = {Benavoli, Alessio and Corani, Giorgio and Dem{\v{s}}ar, Janez and Zaffalon, Marco},
+  title   = {Time for a change: a tutorial for comparing multiple classifiers through {Bayesian} analysis},
+  journal = {J. Mach. Learn. Res.},
+  year    = {2017},
+  volume  = {18},
+  number  = {77},
+  pages   = {1--36}
+}
+@article{demsar2006,
+  author  = {Dem{\v{s}}ar, Janez},
+  title   = {Statistical Comparisons of Classifiers over Multiple Data Sets},
+  journal = {J. Mach. Learn. Res.},
+  year    = {2006},
+  volume  = {7},
+  pages   = {1--30}
+}
+@article{pedregosa2011,
+  author  = {Pedregosa, Fabian and Varoquaux, Ga{\"e}l and Gramfort, Alexandre and others},
+  title   = {Scikit-learn: Machine Learning in {Python}},
+  journal = {J. Mach. Learn. Res.},
+  year    = {2011},
+  volume  = {12},
+  pages   = {2825--2830}
+}
+}
+
+%% ---------------- Architectures and training ----------------
+@inproceedings{he2016resnet,
+  author    = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title     = {Deep Residual Learning for Image Recognition},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2016},
+  doi       = {10.1109/CVPR.2016.90}
+}
+@inproceedings{tan2021effnetv2,
+  author    = {Tan, Mingxing and Le, Quoc V.},
+  title     = {{EfficientNetV2}: Smaller Models and Faster Training},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning (ICML)},
+  series    = {PMLR},
+  volume    = {139},
+  year      = {2021}
+}
+@inproceedings{woo2023convnextv2,
+  author    = {Woo, Sanghyun and Debnath, Shoubhik and Hu, Ronghang and Chen, Xinlei and Liu, Zhuang and others},
+  title     = {{ConvNeXt V2}: Co-designing and Scaling {ConvNets} with Masked Autoencoders},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2023},
+  doi       = {10.1109/CVPR52729.2023.01548}
+}
+@inproceedings{dai2021coatnet,
+  author    = {Dai, Zihang and Liu, Hanxiao and Le, Quoc V. and Tan, Mingxing},
+  title     = {{CoAtNet}: Marrying Convolution and Attention for All Data Sizes},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {34},
+  year      = {2021}
+}
+@inproceedings{tu2022maxvit,
+  author    = {Tu, Zhengzhong and Talebi, Hossein and Zhang, Han and Yang, Feng and Milanfar, Peyman and others},
+  title     = {{MaxViT}: Multi-axis Vision Transformer},
+  booktitle = {Computer Vision -- ECCV 2022},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2022},
+  doi       = {10.1007/978-3-031-20053-3_27}
+}
+@article{yu2024metaformer,
+  author  = {Yu, Weihao and Si, Chenyang and Zhou, Pan and Luo, Mi and Zhou, Yichen and Feng, Jiashi and Yan, Shuicheng and Wang, Xinchao},
+  title   = {{MetaFormer} Baselines for Vision},
+  journal = {IEEE Trans. Pattern Anal. Mach. Intell.},
+  year    = {2024},
+  volume  = {46},
+  number  = {2},
+  pages   = {896--912},
+  doi     = {10.1109/TPAMI.2023.3329173}
+}
+@inproceedings{liu2021swin,
+  author    = {Liu, Ze and Lin, Yutong and Cao, Yue and Hu, Han and Wei, Yixuan and others},
+  title     = {Swin Transformer: Hierarchical Vision Transformer using Shifted Windows},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2021},
+  doi       = {10.1109/ICCV48922.2021.00986}
+}
+@inproceedings{dosovitskiy2021vit,
+  author    = {Dosovitskiy, Alexey and Beyer, Lucas and Kolesnikov, Alexander and Weissenborn, Dirk and Zhai, Xiaohua and others},
+  title     = {An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021}
+}
+@inproceedings{touvron2022deit3,
+  author    = {Touvron, Hugo and Cord, Matthieu and J{\'e}gou, Herv{\'e}},
+  title     = {{DeiT III}: Revenge of the {ViT}},
+  booktitle = {Computer Vision -- ECCV 2022},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2022},
+  doi       = {10.1007/978-3-031-20053-3_30}
+}
+@article{oquab2024dinov2,
+  author  = {Oquab, Maxime and Darcet, Timoth{\'e}e and Moutakanni, Th{\'e}o and Vo, Huy V. and Szafraniec, Marc and others},
+  title   = {{DINOv2}: Learning Robust Visual Features without Supervision},
+  journal = {Trans. Mach. Learn. Res.},
+  year    = {2024},
+  url     = {https://openreview.net/forum?id=a68SUt6zFt}
+}
+@article{simeoni2026dinov3,
+  author  = {Sim{\'e}oni, Oriane and Vo, Huy V. and Seitzer, Maximilian and Baldassarre, Federico and Oquab, Maxime and others},
+  title   = {{DINOv3}},
+  journal = {Trans. Mach. Learn. Res.},
+  year    = {2026},
+  url     = {https://openreview.net/forum?id=2NlGyqNjns},
+  doi     = {10.48550/arXiv.2508.10104}
+}
+@inproceedings{darcet2024registers,
+  author    = {Darcet, Timoth{\'e}e and Oquab, Maxime and Mairal, Julien and Bojanowski, Piotr},
+  title     = {Vision Transformers Need Registers},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024}
+}
+@inproceedings{hatamizadeh2025mambavision,
+  author    = {Hatamizadeh, Ali and Kautz, Jan},
+  title     = {{MambaVision}: A Hybrid {Mamba}-Transformer Vision Backbone},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2025},
+  doi       = {10.1109/CVPR52734.2025.02352}
+}
+@article{mei2022radimagenet,
+  author  = {Mei, Xueyan and Liu, Zelong and Robson, Philip M. and others},
+  title   = {{RadImageNet}: An Open Radiologic Deep Learning Research Dataset for Effective Transfer Learning},
+  journal = {Radiol. Artif. Intell.},
+  year    = {2022},
+  volume  = {4},
+  number  = {5},
+  pages   = {e210315},
+  doi     = {10.1148/ryai.210315}
+}
+@inproceedings{loshchilov2019adamw,
+  author    = {Loshchilov, Ilya and Hutter, Frank},
+  title     = {Decoupled Weight Decay Regularization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2019}
+}
+@misc{loshchilov2017sgdr,
+  author       = {Loshchilov, Ilya and Hutter, Frank},
+  title        = {{SGDR}: Stochastic Gradient Descent with Warm Restarts},
+  howpublished = {arXiv:1608.03983},
+  year         = {2016},
+  doi          = {10.48550/arXiv.1608.03983}
+}
+@inproceedings{szegedy2016inception,
+  author    = {Szegedy, Christian and Vanhoucke, Vincent and Ioffe, Sergey and Shlens, Jon and Wojna, Zbigniew},
+  title     = {Rethinking the Inception Architecture for Computer Vision},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2016},
+  doi       = {10.1109/CVPR.2016.308}
+}
+@inproceedings{paszke2019pytorch,
+  author    = {Paszke, Adam and Gross, Sam and Massa, Francisco and Lerer, Adam and Bradbury, James and others},
+  title     = {{PyTorch}: An Imperative Style, High-Performance Deep Learning Library},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {32},
+  year      = {2019}
+}
+@misc{wightman2019timm,
+  author       = {Wightman, Ross and others},
+  title        = {{PyTorch} Image Models (timm)},
+  howpublished = {Zenodo software record},
+  year         = {2021},
+  doi          = {10.5281/zenodo.4414861}
+}
+@article{kurtzer2017singularity,
+  author  = {Kurtzer, Gregory M. and Sochat, Vanessa and Bauer, Michael W.},
+  title   = {Singularity: Scientific containers for mobility of compute},
+  journal = {PLoS ONE},
+  year    = {2017},
+  volume  = {12},
+  number  = {5},
+  pages   = {e0177459},
+  doi     = {10.1371/journal.pone.0177459}
+}
+@misc{wu2025medmnist,
+  author       = {Wu, Fuping and Papie{\.z}, Bart{\l}omiej W.},
+  title        = {Rethinking Foundation Models for Medical Image Classification through a Benchmark Study on {MedMNIST}},
+  howpublished = {arXiv:2501.14685},
+  year         = {2025},
+  doi          = {10.48550/arXiv.2501.14685}
+}
+
+%% ---------------- Calibration ----------------
+@inproceedings{guo2017calibration,
+  author    = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
+  title     = {On Calibration of Modern Neural Networks},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},
+  series    = {PMLR},
+  volume    = {70},
+  year      = {2017}
+}
+@inproceedings{kull2019dirichlet,
+  author    = {Kull, Meelis and Perell{\'o}-Nieto, Miquel and K{\"a}ngsepp, Markus and Silva Filho, Telmo and Song, Hao and others},
+  title     = {Beyond temperature scaling: Obtaining well-calibrated multiclass probabilities with {Dirichlet} calibration},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {32},
+  year      = {2019}
+}
+@inproceedings{ovadia2019shift,
+  author    = {Ovadia, Yaniv and Fertig, Emily and Ren, Jie and Nado, Zachary and Sculley, D. and others},
+  title     = {Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {32},
+  year      = {2019}
+}
+@inproceedings{minderer2021calibration,
+  author    = {Minderer, Matthias and Djolonga, Josip and Romijnders, Rob and Hubis, Frances and Zhai, Xiaohua and others},
+  title     = {Revisiting the Calibration of Modern Neural Networks},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {34},
+  year      = {2021}
+}
+@article{sambyal2023calibration,
+  author  = {Sambyal, Abhishek Singh and Niyaz, Usma and Krishnan, Narayanan C. and Bathula, Deepti R.},
+  title   = {Understanding calibration of deep neural networks for medical image classification},
+  journal = {Comput. Methods Programs Biomed.},
+  year    = {2023},
+  volume  = {242},
+  pages   = {107816},
+  doi     = {10.1016/j.cmpb.2023.107816}
+}
+@misc{liang2020calibration,
+  author       = {Liang, Gongbo and Zhang, Yu and Wang, Xiaoqin and Jacobs, Nathan},
+  title        = {Improved Trainable Calibration Method for Neural Networks on Medical Imaging Classification},
+  howpublished = {arXiv:2009.04057},
+  year         = {2020},
+  doi          = {10.48550/arXiv.2009.04057}
+}
+@misc{kurz2023histo,
+  author       = {Kurz, Alexander and Mehrtens, Hendrik Alexander and Bucher, Tabea-Clara and Brinker, Titus J.},
+  title        = {On the calibration of neural networks for histological slide-level classification},
+  howpublished = {arXiv:2312.09719},
+  year         = {2023},
+  doi          = {10.48550/arXiv.2312.09719}
+}
+@misc{may2026melanoma,
+  author       = {May, Morgan and Caton, Simon and Dondio, Pierpaolo},
+  title        = {Impact of Data Augmentation on Confidence Calibration in Melanoma Classification},
+  howpublished = {arXiv:2610.06146},
+  year         = {2026},
+  doi          = {10.48550/arXiv.2610.06146}
+}
+
+%% ---------------- Explainability ----------------
+@inproceedings{selvaraju2017gradcam,
+  author    = {Selvaraju, Ramprasaath R. and Cogswell, Michael and Das, Abhishek and Vedantam, Ramakrishna and Parikh, Devi and others},
+  title     = {{Grad-CAM}: Visual Explanations from Deep Networks via Gradient-Based Localization},
+  booktitle = {Proceedings of the IEEE International Conference on Computer Vision (ICCV)},
+  year      = {2017},
+  doi       = {10.1109/ICCV.2017.74}
+}
+@inproceedings{abnar2020rollout,
+  author    = {Abnar, Samira and Zuidema, Willem},
+  title     = {Quantifying Attention Flow in Transformers},
+  booktitle = {Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics},
+  year      = {2020},
+  doi       = {10.18653/v1/2020.acl-main.385}
+}
+@inproceedings{chefer2021cvpr,
+  author    = {Chefer, Hila and Gur, Shir and Wolf, Lior},
+  title     = {Transformer Interpretability Beyond Attention Visualization},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2021},
+  doi       = {10.1109/CVPR46437.2021.00084}
+}
+@inproceedings{chefer2021iccv,
+  author    = {Chefer, Hila and Gur, Shir and Wolf, Lior},
+  title     = {Generic Attention-model Explainability for Interpreting Bi-Modal and Encoder-Decoder Transformers},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2021},
+  doi       = {10.1109/ICCV48922.2021.00045}
+}
+@misc{petsiuk2018rise,
+  author       = {Petsiuk, Vitali and Das, Abir and Saenko, Kate},
+  title        = {{RISE}: Randomized Input Sampling for Explanation of Black-box Models},
+  howpublished = {arXiv:1806.07421},
+  year         = {2018},
+  doi          = {10.48550/arXiv.1806.07421}
+}
+@article{samek2017,
+  author  = {Samek, Wojciech and Binder, Alexander and Montavon, Gr{\'e}goire and Lapuschkin, Sebastian and M{\"u}ller, Klaus-Robert},
+  title   = {Evaluating the Visualization of What a Deep Neural Network Has Learned},
+  journal = {IEEE Trans. Neural Netw. Learn. Syst.},
+  year    = {2017},
+  volume  = {28},
+  number  = {11},
+  pages   = {2660--2673},
+  doi     = {10.1109/TNNLS.2016.2599820}
+}
+@inproceedings{adebayo2018sanity,
+  author    = {Adebayo, Julius and Gilmer, Justin and Muelly, Michael and Goodfellow, Ian and Hardt, Moritz and others},
+  title     = {Sanity Checks for Saliency Maps},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {31},
+  year      = {2018}
+}
+@inproceedings{hooker2019roar,
+  author    = {Hooker, Sara and Erhan, Dumitru and Kindermans, Pieter-Jan and Kim, Been},
+  title     = {A Benchmark for Interpretability Methods in Deep Neural Networks},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {32},
+  year      = {2019}
+}
+@article{zhang2018ebp,
+  author  = {Zhang, Jianming and Bargal, Sarah Adel and Lin, Zhe and Brandt, Jonathan and Shen, Xiaohui and Sclaroff, Stan},
+  title   = {Top-Down Neural Attention by Excitation Backprop},
+  journal = {Int. J. Comput. Vis.},
+  year    = {2018},
+  volume  = {126},
+  number  = {10},
+  pages   = {1084--1102},
+  doi     = {10.1007/s11263-017-1059-x}
+}
+@article{saporta2022saliency,
+  author  = {Saporta, Adriel and Gui, Xiaotong and Agrawal, Ashwin and Pareek, Anuj and Truong, Steven Q. H. and others},
+  title   = {Benchmarking saliency methods for chest {X}-ray interpretation},
+  journal = {Nat. Mach. Intell.},
+  year    = {2022},
+  volume  = {4},
+  number  = {10},
+  pages   = {867--878},
+  doi     = {10.1038/s42256-022-00536-x}
+}
+@article{arun2021saliency,
+  author  = {Arun, Nishanth and Gaw, Nathan and Singh, Praveer and others},
+  title   = {Assessing the Trustworthiness of Saliency Maps for Localizing Abnormalities in Medical Imaging},
+  journal = {Radiol. Artif. Intell.},
+  year    = {2021},
+  volume  = {3},
+  number  = {6},
+  pages   = {e200267},
+  doi     = {10.1148/ryai.2021200267}
+}
+@misc{lanfredi2021gaze,
+  author       = {Lanfredi, Ricardo Bigolin and Arora, Ambuj and Drew, Trafton and Schroeder, Joyce D. and Tasdizen, Tolga},
+  title        = {Comparing radiologists' gaze and saliency maps generated by interpretability methods for chest x-rays},
+  howpublished = {arXiv:2112.11716},
+  year         = {2021},
+  doi          = {10.48550/arXiv.2112.11716}
+}
+@inproceedings{hermoza2020,
+  author    = {Hermoza, Renato and Maicas, Gabriel and Nascimento, Jacinto C. and Carneiro, Gustavo},
+  title     = {Region Proposals for Saliency Map Refinement for Weakly-Supervised Disease Localisation and Classification},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2020},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2020},
+  doi       = {10.1007/978-3-030-59725-2_52}
+}
+@misc{kellener2023sam,
+  author       = {Kellener, Evan and Nath, Ihina and Ngo, An and Nguyen, Thomas and Schuman, Joshua and others},
+  title        = {Utilizing Segment Anything Model For Assessing Localization of {Grad-CAM} in Medical Imaging},
+  howpublished = {arXiv:2306.15692},
+  year         = {2023},
+  doi          = {10.48550/arXiv.2306.15692}
+}
+@inproceedings{panboonyuen2026,
+  author    = {Panboonyuen, Teerapong},
+  title     = {Seeing Isn't Always Believing: Analysis of {Grad-CAM} Faithfulness and Localization Reliability in Lung Cancer {CT} Classification},
+  booktitle = {2026 18th International Conference on Knowledge and Smart Technology (KST)},
+  publisher = {IEEE},
+  year      = {2026},
+  doi       = {10.1109/KST67832.2026.11432175}
+}
+@misc{poolpol2026faithful,
+  author       = {Poolpol, Peachapong and Detjen, Henrik and Petersen, Eike},
+  title        = {Faithful Faithfulness Evaluations: Challenges \& Pitfalls Learned from a Breast {MRI} Case Study},
+  howpublished = {arXiv:2609.25978},
+  year         = {2026},
+  doi          = {10.48550/arXiv.2609.25978}
+}
+@misc{akter2026localization,
+  author       = {Akter, Amrin and Dalla Mura, Mauro and Mateus, Diana and Al Chanti, Dawood},
+  title        = {Localization Gains from Explanation Regularization Should Not Be Interpreted as Faithfulness Gains},
+  howpublished = {arXiv:2610.26292},
+  year         = {2026},
+  doi          = {10.48550/arXiv.2610.26292}
+}

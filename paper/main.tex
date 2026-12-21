@@ -1,0 +1,303 @@
+%% =====================================================================
+%% Journal of Imaging (MDPI) -- manuscript skeleton v1 (21 Dec 2026)
+%% Official MDPI class (Definitions/mdpi.cls, template 2027).
+%% Every number in the final text, tables and figures is read from the
+%% analysis logs named in the "Source" notes; none is typed in by hand.
+%% =====================================================================
+\documentclass[jimaging,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+%=================================================================
+% MDPI internal commands - do not modify
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\MSidnumber{0}
+\pubvolume{1}
+\articlenumber{0}
+\pubyear{2027}
+\copyrightyear{2027}
+\datereceived{}
+\datedecision{}
+\dateaccepted{}
+\datepublished{}
+%=================================================================
+\usepackage{tabularx}
+\definecolor{plan}{HTML}{4C6E8A}
+\definecolor{boxbg}{HTML}{EEF3F8}
+\newcommand{\plan}[1]{{\color{plan}\small\textit{[PLAN] #1}}}
+\newcommand{\src}[1]{{\color{plan}\footnotesize\texttt{Source: #1}}}
+\newcommand{\refs}[1]{{\color{plan}\footnotesize\textbf{References (target $\geq$#1)}}}
+\newcommand{\figbox}[3]{%
+  \par\noindent\colorbox{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small
+  \textbf{#1.} #2\\[2pt]\footnotesize\texttt{Source: #3}}}\par\medskip}
+
+%=================================================================
+\Title{Protocol-Induced Leakage, Calibration and External Validity of Deep Learning for Three-Class Stroke Classification on the TEKNOFEST-2021 Brain CT Dataset}
+
+
+\newcommand{\orcidauthorA}{0000-0003-2387-4053} % ORCID: Oğuz Kaynar
+\newcommand{\orcidauthorB}{0000-0002-7557-2981} % ORCID: Metin Zontul
+\newcommand{\orcidauthorC}{0000-0003-1219-0115} % ORCID: Seda Karateke
+\newcommand{\orcidauthorD}{0000-0001-7709-6360} % ORCID: Ahmet Gürkan Yüksek
+
+\Author{Oğuz Kaynar $^{1}$\orcidA{}, Metin Zontul $^{2}$\orcidB{}, Seda Karateke $^{3,}$*\orcidC{} and Ahmet Gürkan Yüksek $^{4}$\orcidD{}}
+
+\AuthorNames{Oğuz Kaynar, Metin Zontul, Seda Karateke and Ahmet Gürkan Yüksek}
+
+\address{%
+$^{1}$ \quad Department of Management Information Systems, Sivas Cumhuriyet University, Sivas 58140, Türkiye; okaynar@cumhuriyet.edu.tr\\
+$^{2}$ \quad Department of Computer Engineering, Faculty of Engineering and Natural Sciences, Sivas University of Science and Technology, Sivas 58140, Türkiye; metinzontul@sivas.edu.tr\\
+$^{3}$ \quad Department of Software Engineering, Faculty of Engineering and Natural Sciences, Istanbul Atlas University, Istanbul 34408, Türkiye; seda.karateke@atlas.edu.tr\\
+$^{4}$ \quad Department of Computer Engineering, Sivas Cumhuriyet University, Sivas 58140, Türkiye; agyuksek@cumhuriyet.edu.tr}
+
+\corres{Correspondence: seda.karateke@atlas.edu.tr}
+
+\abstract{Deep learning studies on the public TEKNOFEST-2021 non-contrast CT stroke data set report accuracies of up to 99\%, mostly with slice-level random splits. We re-examined three-class classification (no stroke, ischaemia, haemorrhage) with 11 convolutional, hybrid and transformer models under five-fold grouped cross-validation with three seeds, inner-split model selection and temperature scaling. Near-duplicate slices were grouped before splitting, and alternative protocols were compared to quantify leakage. External validity was tested on León NCCT, RSNA ICH and AISD, and attribution maps were evaluated for lesion overlap, faithfulness and weight sensitivity. Random slice splitting raised macro-F1 by 0.011--0.020 and keeping overlay copies by 0.034--0.042, whereas grouping by scanner lowered it by 0.072--0.085. Under grouping, macro-F1 ranged from 0.921 to 0.948, with no significant pairwise difference after correction, and from 0.902 to 0.941 on 295 official test slices. External performance was markedly lower (León macro-F1 0.565--0.652; AUROC 0.768--0.802 on RSNA and 0.634--0.738 on AISD), internal rankings did not predict external rankings, and expected calibration error rose from 0.011--0.018 to 0.115--0.282. Attribution methods with the highest lesion overlap were the least sensitive to weight randomisation. Evaluation protocol, not architecture, dominates reported performance on this data set.}
+
+\keyword{stroke; non-contrast computed tomography; deep learning; data leakage; external validation; calibration; explainable artificial intelligence; vision transformer}
+
+\usepackage{xr}
+\externaldocument[]{supplementary}
+\begin{document}
+
+%% ------------------------------ 1 INTRODUCTION -----------------------
+\section{Introduction}
+Stroke was the third most common cause of death worldwide in 2021, with an estimated 7.3 million deaths and 11.9 million incident strokes, and the fourth most common cause of disability-adjusted life-years~\cite{gbd2024stroke}. In the acute setting, non-contrast computed tomography (NCCT) is the first imaging examination for most patients because it is fast, widely available and reliably excludes intracranial haemorrhage before reperfusion therapy is considered. Reading NCCT under time pressure is demanding, however, and early ischaemic changes are subtle. Deep learning systems have therefore been developed to flag critical findings on head CT~\cite{chilamkurthy2018} and to detect acute ischaemic stroke on NCCT~\cite{nishio2020}, and the field has grown into a large literature of classification and segmentation models~\cite{koska2023review}.
+
+Public, expert-annotated data sets are essential for this work, and the TEKNOFEST-2021 stroke data set released by the Turkish Ministry of Health is among the most widely used for NCCT. It was compiled from the national e-Pulse and teleradiology systems for 2019--2020, anonymised, and curated and annotated by seven radiologists for a national artificial-intelligence competition~\cite{koc2022teknofest}. The release contains several thousand axial slices labelled as no stroke, ischaemia or haemorrhage, together with official test slices and lesion masks. Competitions of this kind have become a common route for building radiology benchmarks~\cite{besler2025competitions}. Two properties of the release, however, matter for evaluation: patient identifiers were removed, so slices from the same examination cannot be grouped directly~\cite{ozcan2026,tran2026dynunet}, and lesion slices are also distributed with drawn overlays, so near-identical copies of the same image exist.
+
+Studies built on this data set report accuracies or F1 scores between 91\% and 99\% for two- and three-class problems, most of them above 95\% (Table~\ref{tab:lit}). Almost all of them assign slices, not patients or scans, to training and test partitions, and only two evaluate on data from another source. Evidence from other imaging domains shows why this combination is a concern. Data leakage between training and test sets is a widespread cause of irreproducible machine-learning results~\cite{kapoor2023leakage}; slice-level splitting of brain MRI volumes inflated test accuracy by 29\% to 55\% in four data sets~\cite{yagis2021leakage}; and a systematic review of COVID-19 imaging models found none fit for clinical use, largely because of methodological flaws of this kind~\cite{roberts2021pitfalls}. More generally, small evaluation sets, uncontrolled model selection and missing external validation make reported gains hard to interpret~\cite{varoquaux2022}, and a systematic review of 86 radiology algorithms found lower external than internal performance for 81\% of them, with a substantial decrease ($\geq$0.10) for 24\%~\cite{yu2022external}.
+
+Accuracy alone is also not sufficient for clinical use~\cite{kelly2019}. A triage model must produce probabilities that can be trusted, but modern neural networks are often miscalibrated~\cite{guo2017calibration}. Saliency maps are frequently offered as evidence that a model attends to the lesion, yet some attribution methods produce maps that barely depend on the trained weights~\cite{adebayo2018sanity}. For TEKNOFEST-2021, neither calibration under distribution shift nor the localisation, faithfulness and weight sensitivity of attribution maps has been measured quantitatively, and it is unknown whether the ranking of architectures obtained on the data set transfers to other hospitals.
+
+In this study we re-examine three-class stroke classification on TEKNOFEST-2021 with a protocol designed to remove these sources of optimism, and we report it following the CLAIM 2024 checklist~\cite{tejani2024claim}. Our contributions are:
+\begin{enumerate}
+\item A decomposition of protocol-induced bias. Relative to grouping near-duplicate slices, random slice splitting raised cross-validated macro-F1 by 0.011--0.020 in all 11 models; in three representative models, keeping overlay copies in the data raised it by 0.034--0.042 and grouping by scanner signature lowered it by 0.072--0.085 (Table~\ref{tab:leak}).
+\item A benchmark of 11 convolutional, hybrid and transformer architectures under grouped 5-fold cross-validation with three seeds, inner-split early stopping and corrected statistical tests. Mean macro-F1 ranged from 0.921 to 0.948, and none of the 55 pairwise differences remained significant after Holm correction.
+\item An analysis of calibration under dataset shift: temperature scaling reduced internal expected calibration error to 0.011--0.018, but on external data it rose to 0.115--0.282.
+\item External validation on three independent sets (León NCCT, RSNA ICH and AISD) with duplicate checks, preprocessing checks and image harmonisation. Rankings obtained by cross-validation did not predict external rankings (Kendall $\tau$ between $-$0.05 and 0.16, all non-significant).
+\item A quantitative evaluation of Grad-CAM, attention rollout and Chefer relevance maps for lesion overlap, faithfulness and sensitivity to weight randomisation, showing that the methods with the highest overlap are the least sensitive to the model weights.
+\item Open code, splits, group assignments and model outputs, released without redistributing restricted images.
+\end{enumerate}
+
+%% ------------------------------ 2 RELATED WORK -----------------------
+\section{Related Work}
+\subsection{Deep learning for stroke assessment on non-contrast CT}
+Most work on automated NCCT reading has focused on intracranial haemorrhage, which is conspicuous and supported by large labelled collections. Chilamkurthy et al.\ trained algorithms to detect haemorrhage and other critical findings on head CT and validated them retrospectively~\cite{chilamkurthy2018}, and the RSNA 2019 challenge released a multi-institutional slice-labelled haemorrhage data set built through a collaborative annotation effort~\cite{flanders2020rsna}. Subsequent work has used context from adjacent slices~\cite{ngo2023ich}, combined localisation with subtype classification~\cite{nemcek2020ich}, fused slice-level transformer predictions into scan-level decisions~\cite{chagahi2025} and reduced model size for deployment~\cite{hussain2026}. Ischaemic stroke is harder: early infarct signs on NCCT are faint, and reference standards often come from follow-up imaging. Nishio et al.\ proposed a two-stage detector for acute ischaemic stroke on NCCT~\cite{nishio2020}, and the AISD data set provides NCCT slices with infarct masks derived from diffusion-weighted MRI~\cite{liang2021aisd}. More recent studies classify complete NCCT examinations with anatomical guidance~\cite{teruelo2026agts}, learn lesion localisation jointly with diagnosis across CT and MRI~\cite{jin2026}, or report that a segmentation model that performs well internally fails on external hyperacute ischaemic stroke~\cite{adegoke2026}.
+
+\subsection{Studies on the TEKNOFEST-2021 data set}
+Since its release~\cite{koc2022teknofest}, TEKNOFEST-2021 has been used for detection, subtype classification and segmentation. Early studies built a two-step detection and subtype classifier with a desktop interface~\cite{karatas2022}, segmented ischaemic lesions~\cite{uckun2023} and studied window settings for segmentation~\cite{polat2023}. Classification studies have used domain-knowledge preprocessing with lightweight CNNs~\cite{koska2024}, vision transformers with GAN-based augmentation~\cite{yelken2025}, segmentation-then-classification pipelines~\cite{uygun2025}, broad architecture comparisons~\cite{yanar2025siu,chowdhury2026}, explainable ResNet models with a clinical interface~\cite{aksoy2025}, ConvNeXt variants~\cite{ghosh2026convnext,ramos2026strokenext}, loss-function comparisons for class imbalance~\cite{adablanu2026} and multi-task networks that segment and classify at once~\cite{tran2026dynunet}. Diffusion-based segmentation has also been proposed~\cite{ozcan2026}. Table~\ref{tab:lit} summarises the protocols. Nearly all studies split at the slice level; two explicitly state that patient-level splitting is impossible because identifiers are absent~\cite{ozcan2026,tran2026dynunet}, and one approximates scan-level grouping with blocks of consecutive file numbers~\cite{adegoke2026}. External testing is rare: one study used TEKNOFEST itself as the external set for a model developed on local data~\cite{tsafack2026}. None of the classification studies reports calibration under shift or a quantitative check of its saliency maps.
+
+\input{tables/T1_literature}
+
+\subsection{Data leakage and evaluation protocols in medical imaging}
+When several images come from one subject, splitting at the image level lets a model recognise the subject rather than the disease. This has been shown for longitudinal brain MRI~\cite{rumala2023split}, for 2D slices of brain MRI volumes~\cite{yagis2021leakage} and for tiles of digital pathology slides~\cite{bussola2021tiles}. A reproducible evaluation of convolutional networks for Alzheimer's disease found that more than half of the surveyed papers may have suffered from data leakage~\cite{wen2020alzheimer}, and a review of CT studies of interstitial lung disease reported a median accuracy of 95.0\% with sub-patient partitioning against 82.9\% with patient-level partitioning~\cite{ahmad2026ild}. Leakage is one form of a broader problem: chest-radiograph models identified the hospital system and even the department of origin, and performed worse externally than internally in three of five comparisons~\cite{zech2018}. Aggregate metrics can also hide poor performance on clinically important subgroups~\cite{oakdenrayner2020}. Recent work therefore emphasises leakage-free pipelines~\cite{adeyemi2026addnet}. Our study adds a quantitative decomposition for a public stroke data set in which subject identity is unavailable, using near-duplicate grouping and scanner signatures as proxies and a simulation with true patient identifiers.
+
+\subsection{Calibration of medical image classifiers}
+Guo et al.\ showed that deep networks are often over-confident and that a single temperature parameter fitted on validation data restores calibration in distribution~\cite{guo2017calibration}. Dirichlet calibration extends this idea to richer multiclass maps~\cite{kull2019dirichlet}. Calibration, however, degrades with increasing dataset shift: temperature scaling fitted on in-distribution validation data calibrates well in distribution and under small shifts but falls short under larger shifts~\cite{ovadia2019shift}. Architecture also matters: recent non-convolutional models are among the best calibrated, and their calibration decays less under distribution shift~\cite{minderer2021calibration}. In medical imaging, calibration has been studied across pretraining and transfer settings~\cite{sambyal2023calibration}, through trainable calibration losses~\cite{liang2020calibration}, for slide-level histology classifiers, where transformers pushed probabilities to extreme values~\cite{kurz2023histo} and in relation to data augmentation~\cite{may2026melanoma}. We measure calibration internally and on three external sets, keeping the temperature learned on the internal inner split.
+
+\subsection{Quantitative evaluation of saliency and attention maps}
+Grad-CAM~\cite{selvaraju2017gradcam} is the default explanation for CNNs, while transformers are often explained by attention rollout~\cite{abnar2020rollout} or by relevance propagation through attention layers~\cite{chefer2021cvpr,chefer2021iccv}. Three families of tests are used to assess such maps. Localisation tests compare maps with expert annotations, for example through the pointing game~\cite{zhang2018ebp}; in chest radiography, all evaluated saliency methods fell short of a human benchmark~\cite{saporta2022saliency}, and on pneumothorax and pneumonia radiographs XRAI localised abnormalities best of eight saliency methods but did not change when the model weights were randomised, whereas Grad-CAM passed this randomisation test~\cite{arun2021saliency}. Related work compares saliency with radiologists' gaze~\cite{lanfredi2021gaze}, refines maps with region proposals~\cite{hermoza2020} or uses segmentation foundation models to score localisation~\cite{kellener2023sam}. Faithfulness tests perturb the input in the order given by the map, using region perturbation~\cite{samek2017}, deletion and insertion curves~\cite{petsiuk2018rise} or retraining after removal~\cite{hooker2019roar}. Sanity tests randomise model parameters and check that the map changes~\cite{adebayo2018sanity}. Recent medical studies show that these criteria can disagree: Grad-CAM maps that localise well in lung CT need not be faithful~\cite{panboonyuen2026}, faithfulness metrics have their own pitfalls~\cite{poolpol2026faithful}, and gains in localisation should not be read as gains in faithfulness~\cite{akter2026localization}. We apply all three families to the same maps on TEKNOFEST and AISD.
+
+%% ------------------------------ 3 METHODS ----------------------------
+\section{Materials and Methods}
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_protocol.png}
+\end{adjustwidth}
+\caption{Experimental protocol. Slice counts are taken from the split report and the external-test logs (blank external slices removed). Grouping levels define how slices are assigned to the five outer folds; each configuration is trained with 11 models, 5 folds and 3 seeds.\label{fig:protocol}}
+\end{figure}
+
+\subsection{Data set}
+We used the TEKNOFEST-2021 stroke data set of the Turkish Ministry of Health~\cite{koc2022teknofest}, which provides axial NCCT slices as DICOM files and as grey PNG exports, labelled as no stroke, ischaemia or haemorrhage. The training release comprises 6650 slices. Twenty slices that were byte-identical copies of other files (identical MD5 checksums) were excluded: from each of 19 duplicate pairs within the training release one copy was removed (one no-stroke and 18 haemorrhage slices), and one haemorrhage slice identical to a Test1 slice was removed from training, leaving 6630 slices (4426 no stroke, 1130 ischaemia, 1074 haemorrhage) for model development (Table~\ref{tab:data}). The official test material consists of 200 first-stage slices (Test1) and 100 second-stage lesion slices (Test2). The official Test1 answers are binary (stroke present or absent), matching the first competition task~\cite{koc2022teknofest}. The mask files released with the test sets are empty, so for the three-class task we kept the official stroke decision and split the stroke-present slices by the colour of the lesion outline in the released overlay images, which is blue for ischaemia and green for haemorrhage~\cite{koc2022teknofest}. Seven Test1 slices marked as stroke in the official answers had no coloured outline and were labelled ischaemia, giving 130 no-stroke, 35 ischaemia and 35 haemorrhage slices. Test2 labels were derived from the overlay colours in the same way, giving 51 ischaemia, 47 haemorrhage and two slices containing both lesion types; the two mixed slices were excluded. The data set authors report that three second-stage slices were excluded from scoring because of a non-standard matrix size~\cite{koc2022teknofest}; these three Test2 slices, which also lack a PNG export, were excluded from the main analysis, which therefore uses 295 test slices (130 / 84 / 81). Results on all 298 slices are given in the Supplementary Materials (Table~\ref{tab:s_test}). To check for train--test overlap, each test slice whose most similar training slice exceeded the similarity threshold of our preliminary grouping (G1old, Section~\ref{sec:groups}) was flagged as having a near-duplicate in the training set; 110 of the 300 test slices were flagged, and the remaining slices form a clean subset (185 of the 295 slices in the main analysis). Patient identifiers are not available in the public release. The data flow is shown in Figure~\ref{fig:flow}.
+
+\input{tables/T2_dataset}
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_dataflow.png}
+\end{adjustwidth}
+\caption{Data flow and exclusions (CLAIM). TEKNOFEST counts are taken from the split table; external counts from the evaluation logs. The three slices not scored in the competition are reported only in the supplementary 298-slice analysis.\label{fig:flow}}
+\end{figure}
+
+\subsection{Preprocessing}
+For the main experiments, DICOM pixel data were converted to Hounsfield units with the rescale slope and intercept, and three windows (centre/width 40/80, 40/40 and 80/200~HU) were stacked as the three input channels (``hu3''). Images were resized to $224\times224$ pixels (384 pixels in one ablation) and normalised with the channel mean and standard deviation of each model's pretrained configuration. A second input, the official grey PNG export (``grey PNG''), was used for the external experiments because two external sets are distributed as images in a single window. To apply the same window to external DICOM data, we estimated the window of the official export by regressing PNG grey levels on HU values of the same pixels (600{,}000 pixels from 300 slices; fitted centre 38.5~HU, width 104~HU, $R^2 = 0.88$). During training, each image was augmented on the GPU with a random resized crop (85--100\% area, aspect ratio 0.9--1.1), horizontal flip, rotation of up to $\pm10^\circ$ and translation of up to $\pm5\%$.
+
+\subsection{Splitting and grouping levels}\label{sec:groups}
+All splits used five outer folds built with stratified group $k$-fold assignment (scikit-learn~\cite{pedregosa2011}, random state 2026). Within each outer training set, one seventh of the groups formed an inner validation split used for early stopping and temperature fitting; the outer fold was never used for any model decision. Because slices cannot be grouped by patient, we defined grouping levels that differ in how strictly similar slices are kept together:
+\begin{itemize}
+\item \textbf{G0}: no grouping (each slice is its own group), as in most published studies.
+\item \textbf{G1} (reference): near-duplicate groups. Each slice was embedded with a DINOv2 ViT-S/14 encoder with registers~\cite{oquab2024dinov2,darcet2024registers}; slices whose cosine similarity to any of their 15 nearest neighbours exceeded 0.95 were linked, and connected slices formed one group. The threshold was chosen from a scan of values between 0.935 and 0.99: at 0.95 the data formed 5643 groups and the largest group held 90 slices (1.4\%), whereas at 0.945 the largest group already held 7.8\% of the slices.
+\item \textbf{G1old}: an earlier image-similarity grouping from our preliminary analysis, built with a cosine threshold of 0.90 that was checked visually on sampled slice pairs (4128 groups; 28 of them contained more than one label).
+\item \textbf{Gdevice}: groups defined by a scanner signature built from DICOM header fields (slice thickness, rows, columns, pixel spacing, window centre and width, rescale intercept, bits stored and pixel representation), giving 401 groups (largest group, 8.2\% of the slices).
+\item \textbf{L}: the protocol common in the literature, in which the 2204 overlay copies of lesion slices distributed with the data set~\cite{koc2022teknofest} are added to the pool (8834 images) and images are split at random.
+\end{itemize}
+For the L protocol we report performance on all test-fold slices and, separately, on original (non-overlay) slices, divided by whether the overlay copy of the slice was in the training fold. To check how well near-duplicate grouping approximates patient grouping, we repeated G0, G1 and patient-level grouping on RSNA ICH slices~\cite{flanders2020rsna}, for which patient identifiers are available.
+
+\subsection{Models and training}
+We compared 11 architectures with publicly available pretrained weights, most of them trained on ImageNet (checkpoints in Table~\ref{tab:models}): three CNNs (ResNet-50~\cite{he2016resnet}, EfficientNetV2-S~\cite{tan2021effnetv2}, ConvNeXtV2-T~\cite{woo2023convnextv2}), four hybrids (CoAtNet-0~\cite{dai2021coatnet}, MaxViT-T~\cite{tu2022maxvit}, CAFormer-S18~\cite{yu2024metaformer}, MambaVision-T~\cite{hatamizadeh2025mambavision}) and four transformers (ViT-S/16~\cite{dosovitskiy2021vit}, DeiT~III-S~\cite{touvron2022deit3}, Swin-T~\cite{liu2021swin} and DINOv2-S/14~\cite{oquab2024dinov2}). Checkpoints were loaded through timm~\cite{wightman2019timm} or Hugging Face. All models were fine-tuned end to end in PyTorch~\cite{paszke2019pytorch} with AdamW~\cite{loshchilov2019adamw} (weight decay 0.05, batch size 32, a family-specific base learning rate of $10^{-4}$ for convolutional and hybrid models and $5\times10^{-5}$ for transformers, fixed in advance without a search), three epochs of linear warm-up followed by cosine decay~\cite{loshchilov2017sgdr}, and class-weighted cross-entropy with weights inversely proportional to class frequency in the training fold. Training ran for at most 100 epochs; the checkpoint with the best inner-split macro-F1 (ties broken by inner loss) was kept, and training stopped after 15 epochs without improvement once at least 10 epochs had been completed. Mixed precision (bfloat16) was used on NVIDIA A100 GPUs. Each configuration was trained with three seeds (42, 123, 2026) on all five folds, giving 15 runs per model and 165 runs per configuration.
+
+\input{tables/T3_models}
+
+\subsection{Ablations}
+Besides the grouping levels (A1), we measured the optimism of selecting the epoch on the outer fold instead of the inner split (A2), the input representation (A3, hu3 vs.\ grey PNG), the input resolution (A4, 224 vs.\ 384 pixels), the pretraining source (A5: ImageNet, self-supervised DINOv2 and DINOv3~\cite{simeoni2026dinov3}, and the radiology-specific RadImageNet~\cite{mei2022radimagenet}, each fine-tuned and as a linear probe) and the loss (A6: weighted cross-entropy, the same with label smoothing of 0.1~\cite{szegedy2016inception}, and unweighted cross-entropy). To limit computation, ablations A1 (except G0) and A6 were run with ConvNeXtV2-T, DeiT~III-S and MambaVision-T, and A3 and A4 with ConvNeXtV2-T and DeiT~III-S. Linear probes used ten times the base learning rate.
+
+\subsection{Calibration}
+We report the expected calibration error with 15 equal-width bins (ECE), the negative log-likelihood and the Brier score. For each run, a single temperature~\cite{guo2017calibration} was fitted on the inner-split logits by minimising the negative log-likelihood (L-BFGS) and then applied unchanged to the outer fold, the official test set and the external sets. Thus no external data were used to tune calibration.
+
+\subsection{Statistical analysis}
+The primary metric was macro-F1; balanced accuracy, macro-averaged one-vs-rest AUROC and the Matthews correlation coefficient were secondary. Models were compared on the 15 paired runs with the Nadeau--Bengio corrected resampled $t$-test~\cite{nadeau2003}, with Holm correction across the 55 model pairs, and with the Bayesian correlated $t$-test~\cite{benavoli2017} using a region of practical equivalence (ROPE) of $\pm0.01$. Overall differences were tested with the Friedman test on the seed-averaged folds followed by the Nemenyi critical difference~\cite{demsar2006}. For the official test set, the temperature-scaled probabilities of each seed's five fold models were averaged into one ensemble, and 95\% confidence intervals were obtained with 2000 bootstrap resamples of slices. Agreement between internal and external model rankings was measured with Kendall's $\tau$. Test1 was additionally scored against the official binary answers, using the sum of the ischaemia and haemorrhage probabilities as the stroke score, at a threshold of 0.5 and at the threshold that maximised Youden's index on each model's own cross-validation predictions. Errors were analysed on the cross-validation predictions by lesion area (from the overlay-derived training masks), DICOM slice thickness and matrix size.
+
+\subsection{External validation}
+Three external sets were used. León NCCT is a recent image-level labelled collection of baseline NCCT examinations for stroke triage~\cite{teruelo2026leondata}; its codes were mapped to our classes as 3 (no stroke), 1, 2 and 1.2 (ischaemia) and 4 (haemorrhage); slices coded 1.4 or 2.4 were excluded. From RSNA ICH~\cite{flanders2020rsna} we drew an external subset of 4000 slices from 600 patients who were disjoint from the patients used in the simulation (haemorrhage vs.\ no haemorrhage). AISD~\cite{liang2021aisd} provides NCCT with infarct masks derived from diffusion-weighted MRI (ischaemia vs.\ no infarct); following the data set codes, slices containing at least 10 pixels (at $512\times512$) of a clearly or blurrily visible acute infarct or of an infarct (codes 2, 3, 5) were labelled ischaemia, slices containing only an acute infarct invisible on CT (code 4) were analysed separately, and slices with only an old infarct or no lesion were labelled no infarct. Before evaluation, we checked every external slice for near-duplicates in TEKNOFEST with the same DINOv2 embedding, removed near-empty slices (fewer than 5\% of pixels with a grey value above 30) and compared intensity and head-size distributions across sets. For the binary sets we report AUROC and sensitivity for the target class, and the fraction of negative slices assigned to the third class that the set does not contain. All external confidence intervals were obtained by resampling patients with all their slices (1000 bootstrap samples); patient-level metrics took the maximum class probability over a patient's slices. To test whether the external drop was a preprocessing artefact, a second, independent external run evaluated harmonised copies in which each patient's head was rescaled to the TEKNOFEST 90th-percentile head width (León and AISD) and, for AISD, the intensity was shifted by 5.7~HU to align the tissue peak.
+
+\subsection{Explainability}
+For each model, maps were computed with Grad-CAM~\cite{selvaraju2017gradcam} at the last stage of the network; for the ViT family we also computed attention rollout~\cite{abnar2020rollout} and the relevance method of Chefer et al.~\cite{chefer2021iccv}. Maps were generated by the seed-42 fold models on their own held-out folds (grey PNG input) and on 1000 sampled AISD ischaemia slices, with the true class as target. Localisation was scored against expert masks with the area under the precision--recall curve between map values and mask pixels (AUPRC; chance equals the mask area fraction), the pointing game~\cite{zhang2018ebp} and the energy inside the mask. Faithfulness was measured with deletion and insertion curves~\cite{samek2017,petsiuk2018rise} in 20 steps, filling removed pixels either with blur or with tissue grey, and compared with a random map. A cascading randomisation test~\cite{adebayo2018sanity} randomised parameter tensors from the output side (25\%, 50\%, 75\% and 100\%) and measured the Spearman correlation between the original and randomised maps on 32 slices of the first fold. Differences were tested with clustered bootstrap and Holm correction within each analysis family.
+
+\subsection{Implementation and reproducibility}
+All experiments ran on NVIDIA A100 GPUs with bfloat16 mixed precision, in a single Apptainer/Singularity container~\cite{kurtzer2017singularity} with PyTorch 2.6 and timm 1.0.30. Code, split tables, group assignments, temperatures, logits and all result tables are released (Data Availability Statement); the images themselves are not redistributed.
+
+%% ------------------------------ 4 RESULTS ----------------------------
+\section{Results}
+\subsection{Grouped cross-validation benchmark}
+Under G1 grouping, all 11 models reached high internal performance (Table~\ref{tab:cv}, Figure~\ref{fig:models}a). Mean macro-F1 ranged from 0.921 (ResNet-50) to 0.948 (MaxViT-T), AUROC from 0.984 to 0.993 and MCC from 0.882 to 0.924. Ischaemia was the hardest class (per-class F1 0.859--0.914), compared with 0.936--0.955 for haemorrhage and 0.963--0.976 for no stroke. Most ischaemia errors were predictions of no stroke (8.8--14.5\% of ischaemic slices across models, against 3.6--5.6\% of haemorrhagic slices). Errors concentrated in small lesions: for lesions covering less than 0.5\% of the image, sensitivity was 0.80 for ischaemia and 0.84 for haemorrhage, compared with 0.94 and 1.00 for lesions covering more than 2\%. Macro-F1 was 0.953 for slices reconstructed at 2.5~mm or less and 0.915 at 5~mm, and 0.904 for the 248 slices without a $512\times512$ matrix compared with 0.937 for the rest (means over models and seeds). The spread between models was small relative to the variation across folds and seeds. Only 4 of the 55 pairwise differences had an uncorrected corrected-$t$ $p<0.05$, and none survived Holm correction (Table~\ref{tab:s_pair}). The Bayesian analysis placed the difference inside the $\pm0.01$ ROPE with probability above 0.5 for 32 pairs, and no pair had a posterior probability above 0.95 of one model being better. The Friedman test detected an overall difference ($\chi^2 = 32.2$, $p<0.001$), but with a critical difference of 6.75 rank units only the extremes, MaxViT-T (mean rank 1.8) and ResNet-50 (10.4), were separated (Figure~\ref{fig:models}c). Selection effects were small but systematic: choosing the epoch on the outer fold rather than on the inner split would have added 0.007--0.013 macro-F1 per model (Table~\ref{tab:s_epoch}), and the model selected as best in each seed (always MaxViT-T) changed by $-$0.002 to $+$0.003 between selection and held-out folds (Table~\ref{tab:s_win}).
+
+\input{tables/T4_cv}
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_models.png}
+\end{adjustwidth}
+\caption{Model comparison under grouped cross-validation. (\textbf{a}) Macro-F1 of each of the 15 runs per model (5 outer folds $\times$ 3 seeds); black tick, median. (\textbf{b}) Macro-F1 of each seed's 5-fold ensemble on the official test set (295 slices); black tick, mean. (\textbf{c}) Mean Friedman ranks over the five seed-averaged folds; the grey band spans the best rank plus the Nemenyi critical difference (CD).\label{fig:models}}
+\end{figure}
+\subsection{Decomposition of protocol-induced leakage}
+The choice of split protocol shifted macro-F1 by more than the differences between architectures (Figure~\ref{fig:leak}, Table~\ref{tab:leak}). Random slice splitting (G0) increased macro-F1 in all 11 models, by 0.011 to 0.020 (mean $+$0.015); the increase was nominally significant in 4 models. Adding the overlay copies and splitting at random (protocol L) produced the largest gain, $+$0.034 to $+$0.042, significant in all three models tested. The gain came from the copies: on original slices whose overlay copy was in the training fold, macro-F1 rose by about 0.020, whereas on originals whose copy was not in training the change was $+$0.002 to $+$0.007 and not significant. In the opposite direction, grouping by scanner signature (Gdevice) lowered macro-F1 by 0.072 to 0.085, and the earlier coarser grouping (G1old) by 0.021 to 0.028. A simulation on RSNA ICH slices with true patient identifiers showed that near-duplicate grouping is only a partial substitute for patient grouping: G0 and G1 gave almost identical results ($\Delta$ $-$0.009 to 0.000), whereas patient grouping gave 0.018--0.026 lower macro-F1 than G1, significantly so in two of three models (Table~\ref{tab:s_rsna}). These shifts are of the same order as the gaps between the accuracies reported in the literature (Table~\ref{tab:lit}) and our grouped estimates, in line with leakage effects reported for slice-level splitting of brain MRI~\cite{yagis2021leakage,wen2020alzheimer}.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_leakage.png}
+\end{adjustwidth}
+\caption{Leakage ladder. Difference in cross-validated macro-F1 between each alternative split protocol and the G1 near-duplicate grouping, with 95\% confidence intervals from the corrected resampled $t$-test (15 paired runs). G0 was run for all 11 models; the remaining protocols for ConvNeXtV2-T, DeiT~III-S and MambaVision-T. `Originals' rows score only non-overlay slices, split by whether their overlay copy was in the training fold.\label{fig:leak}}
+\end{figure}
+\input{tables/T5_leakage}
+\subsection{Ablations}
+Other design choices mattered less (Tables~\ref{tab:s_abl} and~\ref{tab:s_pre5}). Replacing the three-window hu3 input with the official grey PNG export changed macro-F1 by $-$0.002 and 0.000 in the two models tested (A3). Increasing the resolution to 384 pixels improved macro-F1 by 0.014 and 0.016 (A4), significant in one model. Label smoothing and unweighted cross-entropy changed macro-F1 by less than 0.01 without significant differences (A6). Among pretraining sources (A5), fine-tuned self-supervised backbones did not outperform supervised ImageNet initialisation (ViT-S 0.942, DINOv3-S 0.935, DINOv2-S 0.927), and the radiology-specific RadImageNet ResNet-50~\cite{mei2022radimagenet} reached 0.914, below the ImageNet ResNet-50 (0.921). Frozen features were clearly insufficient: linear probes reached only 0.591--0.746 macro-F1, 0.185--0.329 below fine-tuning.
+
+\subsection{Official test set}
+On the 295 official test slices, seed-wise ensembles reached macro-F1 between 0.902 (EfficientNetV2-S) and 0.941 (CoAtNet-0 and MaxViT-T) (Table~\ref{tab:test}, Figure~\ref{fig:models}b). Test and cross-validation means were only moderately correlated across models ($r = 0.53$), and the test ranking differed in detail from the CV ranking; for example, EfficientNetV2-S ranked eighth in CV but last on the test set. Including the three slices not scored in the competition changed macro-F1 by at most 0.002, and restricting the test set to slices without a near-duplicate in the training set (185 slices) changed it by at most 0.003 relative to the corresponding full set (Table~\ref{tab:s_test}). Slice-split studies on the same data report accuracies or F1 scores of 97--99\%~\cite{yelken2025,uygun2025,ghosh2026convnext,chowdhury2026}; because those studies use different metrics and test sets, this contrast indicates the direction of the difference rather than its size. Restricting the test set further to the 287 slices that correspond to the competition scoring sets, which also removes eight Test1 slices with a non-standard matrix size, raised macro-F1 by 0.002--0.007 (range 0.907--0.947) without changing the ranking. Scored against the official binary answers of Test1 (70 stroke and 130 no-stroke slices), AUROC was 0.974--0.992; sensitivity and specificity were 0.886--0.929 and 0.951--0.985 at a threshold of 0.5, and 0.910--0.948 and 0.908--0.962 at the threshold chosen on each model's cross-validation predictions. Excluding the seven Test1 stroke slices without a coloured outline changed macro-F1 by $-$0.001 to $+$0.004; the models classified 62--86\% of these slices as ischaemia and none as haemorrhage.
+
+\input{tables/T6_test}
+\subsection{Calibration}
+Before temperature scaling, cross-validated ECE was 0.027--0.038; after scaling it fell to 0.013--0.017, and negative log-likelihood fell from 0.166--0.283 to 0.123--0.176 (Table~\ref{tab:cv}). On the official test set, ECE was 0.025--0.040. Under dataset shift, calibration deteriorated sharply (Figure~\ref{fig:calib}). In the external-validation runs, the inner-split ECE was 0.011--0.018, whereas external ECE after applying the same temperatures was 0.115--0.173 on León, 0.233--0.255 on RSNA and 0.218--0.282 on AISD. Temperature scaling still reduced external ECE in every model and set, but by far too little to restore calibration, which is consistent with earlier reports that post-hoc calibration does not transfer under shift~\cite{ovadia2019shift}. Unlike general-domain observations~\cite{minderer2021calibration}, transformer and hybrid models were not consistently better calibrated externally than CNNs.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_calibration.png}
+\end{adjustwidth}
+\caption{Calibration under dataset shift. Expected calibration error (ECE, 15 bins) on the inner validation split and on the three external sets, per model (mean of 15 runs). Filled markers: after temperature scaling with the temperature learned on the inner split; open markers: before scaling; black bars: median across models.\label{fig:calib}}
+\end{figure}
+\subsection{External validation}
+Performance dropped on all three external sets (Table~\ref{tab:ext}). No external slice was a near-duplicate of a TEKNOFEST slice (maximum cosine similarity 0.954 for León, 0.961 for RSNA and 0.968 for AISD; Table~\ref{tab:s_dup}). On León, macro-F1 ranged from 0.565 (EfficientNetV2-S) to 0.652 (CAFormer-S18) and AUROC from 0.756 to 0.822. The main error was ischaemia predicted as no stroke: sensitivity was 0.394--0.591 for ischaemia and 0.631--0.715 for haemorrhage, and on average 42\% of ischaemic slices were classified as no stroke (Figure~\ref{fig:s_cm}). On RSNA, haemorrhage AUROC was 0.768--0.802 with sensitivity of only 0.445--0.488 at the default decision rule, and 12--20\% of RSNA slices without haemorrhage were assigned to ischaemia, a class absent from that set. On AISD, ischaemia AUROC was 0.634--0.738 and sensitivity 0.152--0.357; sensitivity was lowest for 10-mm slices (median 0.08; Figure~\ref{fig:s_thick}), and only 10--20\% of the 329 lesion slices without a CT-visible infarct were called ischaemic. Averaging the five fold models of a seed improved external results only slightly (ensemble AUROC up to 0.849 on León, 0.824 on RSNA and 0.769 on AISD).
+
+Internal rankings did not carry over (Figure~\ref{fig:ext}). Kendall's $\tau$ between CV macro-F1 and external performance was 0.16 for León, 0.13 for RSNA and $-$0.05 for AISD (all $p>0.5$); using the grey PNG CV ranking gave 0.38, 0.35 and 0.16 (all $p>0.1$). The best CV model, MaxViT-T, ranked sixth to eighth externally, and EfficientNetV2-S was last on León and AISD but first on RSNA. This agrees with systematic evidence that external performance of radiology algorithms is often lower and less predictable than internal estimates~\cite{yu2022external,zech2018}.
+
+The external drop was not explained by preprocessing differences. Tissue grey levels matched closely for León and RSNA (medians 108 and 109 vs.\ 108 for TEKNOFEST), whereas AISD was brighter (122) and León heads were smaller in the field of view (median head width 0.55 vs.\ 0.79 of the image; Table~\ref{tab:s_pre}, Figure~\ref{fig:s_tissue}). Rescaling León heads improved macro-F1 in 10 of 11 models ($-$0.004 to $+$0.039; significant in 7), but the gain was small relative to the gap. For AISD, head-size harmonisation changed AUROC by $-$0.008 to $+$0.012 (significant gains in 3 models), and an additional intensity shift gave mixed effects ($-$0.027 to $+$0.022) and lowered mean sensitivity from 0.268 to 0.231 (Table~\ref{tab:s_harm}, Figure~\ref{fig:s_harm}). Two independent external runs differed by at most 0.014 in mean performance per model (Table~\ref{tab:s_rep}).
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_external.png}
+\end{adjustwidth}
+\caption{Agreement between internal and external model rankings. Each marker is one model: mean grouped-CV macro-F1 on TEKNOFEST (x) against mean external performance over 15 runs (y). Kendall $\tau$ compares the two rankings across the 11 models.\label{fig:ext}}
+\end{figure}
+\input{tables/T7_external}
+\subsection{Explainability}
+All map types overlapped with lesions far more than chance (AUPRC chance 0.016; Figure~\ref{fig:xai}a, Table~\ref{tab:xai}). On TEKNOFEST, Grad-CAM AUPRC ranged from 0.051 (DeiT~III-S) to 0.302 (ConvNeXtV2-T), Chefer relevance reached 0.439 for DINOv2-S/14, and attention rollout 0.12--0.27. Overlap was lower on AISD for all methods, and the pointing game and the share of map energy inside the mask gave broadly the same ordering (Table~\ref{tab:s_point}). The best transformer map (DINOv2 Chefer) exceeded the best CNN map (ConvNeXtV2 Grad-CAM) by 0.137 AUPRC on TEKNOFEST and 0.044 on AISD. Maps overlapped the lesion more for correctly than for wrongly classified slices in all 22 comparisons ($\Delta$ AUPRC 0.041--0.400, all Holm-adjusted $p<0.05$). In faithfulness tests, maps beat random maps in 30 of 34 comparisons with tissue-grey filling and 33 of 34 with blur (Figure~\ref{fig:xai}b); the exceptions were mainly Grad-CAM on ViT models.
+
+The cascading randomisation test reversed this ordering (Figure~\ref{fig:xai}c). After randomising half of the parameters, only 12\% of Grad-CAM maps (CNN/hybrid and ViT alike) kept a Spearman correlation of at least 0.5 with the original map, whereas 84\% of Chefer maps and all rollout maps did (median $\rho$ 0.83 and 0.92). The methods with the highest lesion overlap were therefore the least dependent on the learned weights, a failure mode first described for natural images~\cite{adebayo2018sanity} and consistent with localisation benchmarks in chest radiography~\cite{saporta2022saliency,arun2021saliency}. Representative maps are shown in Figure~\ref{fig:xaiex}.
+
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig7_xai_summary.png}
+\end{adjustwidth}
+\caption{Quantitative evaluation of attribution maps. (\textbf{a}) Map--lesion AUPRC on TEKNOFEST held-out lesion slices (filled) and AISD ischaemia slices (open); dashed line, chance. (\textbf{b}) Faithfulness: deletion-AUC drop and insertion-AUC gain relative to a random map (tissue-grey fill). (\textbf{c}) Cascading parameter randomisation: Spearman correlation between original and randomised maps; methods whose maps stay similar fail the sanity check.\label{fig:xai}}
+\end{figure}
+\begin{figure}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig8_xai_examples.png}
+\end{adjustwidth}
+\caption{Representative attribution maps for eight slices selected by a fixed rule (median Grad-CAM AUPRC within each class and correctness group). Cyan contour, expert lesion mask; maps below 0.15 of their maximum are transparent.\label{fig:xaiex}}
+\end{figure}
+\input{tables/T8_xai}
+
+%% ------------------------------ 5 DISCUSSION -------------------------
+\section{Discussion}
+\subsection{What the leakage ladder means for published results}
+Our results show that, on TEKNOFEST-2021, the evaluation protocol moves macro-F1 by more than the choice of architecture. Random slice splitting added about 0.015, keeping overlay copies in the pool added about 0.04, and grouping by scanner lowered performance by about 0.08, whereas the 11 architectures spanned only 0.027 under a fixed protocol. Most published studies on this data set use random slice-level splits, and some use additional augmentation or copies of the images (Table~\ref{tab:lit}). Their reported accuracies of 97--99\% are therefore likely to contain an optimistic component that is not visible from the paper alone. This is the pattern described for machine-learning-based science in general~\cite{kapoor2023leakage} and for medical imaging in particular~\cite{roberts2021pitfalls,varoquaux2022,yagis2021leakage}. The overlay result is specific to this data set and easy to avoid: once copies were confined to the fold of their original, their effect on original slices disappeared ($+$0.002 to $+$0.007). The RSNA simulation adds a caution in the other direction. Near-duplicate grouping removed the most obvious duplicates but not all patient-level dependence; with true patient identifiers, performance was a further 0.018--0.026 lower. Our G1 estimates are therefore likely to overstate patient-level performance. This reading transfers a result obtained on a binary haemorrhage task with three models to TEKNOFEST, which is an assumption rather than a measurement on this data set.
+
+\subsection{Architecture differences are small and do not transfer}
+Within the data set, most modern architectures were statistically indistinguishable: no pairwise difference survived multiplicity correction, and the Bayesian analysis placed many differences inside a $\pm0.01$ region of practical equivalence. Hybrid and transformer models were not systematically better than a modern CNN such as ConvNeXtV2-T, and neither self-supervised nor radiology-specific pretraining improved on ImageNet initialisation~\cite{oquab2024dinov2,mei2022radimagenet}. More importantly, the internal ranking did not predict the external ranking on any of the three sets. A model that wins a cross-validation benchmark on TEKNOFEST is therefore not a safe choice for deployment elsewhere, and claims of architectural superiority based on small internal differences should be treated with caution~\cite{varoquaux2022}. Reporting confidence intervals, corrected tests and the probability of practical equivalence makes this explicit and costs little.
+
+\subsection{Calibration does not travel}
+Temperature scaling worked as expected in distribution~\cite{guo2017calibration}, bringing ECE close to 0.01, and it lowered ECE on every external set. Yet external ECE remained about an order of magnitude higher than internal ECE. This agrees with evidence that calibration degrades under dataset shift and that post-hoc methods fitted on internal data cannot prevent it~\cite{ovadia2019shift}. We did not observe the better out-of-distribution calibration of non-convolutional models reported for natural images~\cite{minderer2021calibration}. In practice, a probability of 0.9 from a model trained on TEKNOFEST cannot be read as a 90\% chance of disease at another hospital; local recalibration on a small labelled sample would be required before any clinical use.
+
+\subsection{The external gap is not a preprocessing artefact}
+Several checks argue against trivial explanations of the external drop. No external slice was a near-duplicate of a training slice. The window of the official PNG export was estimated from the data and applied to all DICOM sources, and tissue grey levels of León and RSNA matched TEKNOFEST closely. Where differences existed, harmonising head size or intensity changed performance by at most a few hundredths. The remaining gap is more plausibly explained by differences in case mix, timing and reference standards. AISD pairs NCCT acquired within 24~h of symptom onset with diffusion-weighted MRI acquired within 24~h after CT, and lesion density on NCCT is subtle~\cite{liang2021aisd}. This is consistent with the low ischaemia sensitivity and with only 10--20\% of lesions without a CT-visible infarct being detected. León provides image-level labels for baseline triage examinations~\cite{teruelo2026leondata}, and the dominant León error, ischaemia predicted as no stroke, points to the same difficulty. RSNA slices were labelled for haemorrhage only~\cite{flanders2020rsna}; assigning 12--20\% of the slices without haemorrhage to ischaemia shows that the model has learned a class boundary that does not exist in that population. External validation thus remains indispensable~\cite{yu2022external,zech2018}.
+
+\subsection{Explanations: overlap is not evidence of model reasoning}
+Lesion overlap, faithfulness and weight sensitivity told different stories. Chefer relevance and attention rollout produced the maps that overlapped lesions best, yet these maps changed little when half of the network's parameters were randomised. Grad-CAM maps overlapped less but changed strongly with the weights, as a faithful explanation should. Overlap alone can therefore be misleading: a map can look anatomically plausible because it reflects image structure that is passed through the attention layers rather than what the trained classifier uses~\cite{adebayo2018sanity}. Similar disagreements have been reported for chest radiographs and lung CT~\cite{saporta2022saliency,arun2021saliency,panboonyuen2026}, and recent work warns that better localisation should not be read as better faithfulness~\cite{akter2026localization,poolpol2026faithful}. Papers that present saliency maps as evidence of correct reasoning should report at least one randomisation test alongside any overlap metric. A positive finding is that maps of correctly classified slices overlapped lesions more than maps of misclassified slices in every comparison, so map quality carries some information about prediction reliability.
+
+\subsection{Limitations}
+This study has several limitations. First, the public release has no patient identifiers, so patient-level grouping was approximated; the RSNA simulation suggests that some optimism remains. Second, we classified individual 2D slices, whereas clinical decisions are made per examination; scan-level models may behave differently~\cite{teruelo2026agts}. Third, the León label mapping to our three classes was not confirmed with the data set authors, AISD labels are based on MRI, and the subtype labels of the official test slices were derived from overlay colours, which gave a slightly different Test2 distribution from the one planned by the data set authors~\cite{koc2022teknofest}; seven Test1 stroke slices without a coloured outline were labelled ischaemia. Fourth, learning rates were fixed per architecture family and not tuned, so differences between families may partly reflect the training recipe. Fifth, to limit computation, several ablations and the L, Gdevice and G1old protocols were run with two or three representative models, and the explainability analysis used a single seed. Sixth, GPU training is not bit-wise deterministic; two identical external runs differed by up to 0.014 per model, which sets a floor for meaningful differences. The public releases contain no demographic or clinical information and no inter-rater measures, so subgroup performance and label reliability could not be assessed. Finally, we did not evaluate clinical utility or reader studies.
+
+\subsection{Recommendations for future work on TEKNOFEST-2021}
+Based on these findings, we suggest that studies on this data set (i) keep overlay copies and their originals in the same partition, (ii) group near-duplicate slices before splitting and report the grouping, (iii) select epochs, models and temperatures on an inner split only, (iv) report confidence intervals and corrected tests across several seeds, (v) evaluate on at least one external set and report calibration there, and (vi) accompany saliency maps with a randomisation test. These points map directly onto the CLAIM 2024 checklist~\cite{tejani2024claim}.
+
+\section{Conclusions}
+On the TEKNOFEST-2021 stroke data set, how the data are split matters more than which network is used. Random slice splitting and overlay copies inflate macro-F1, while grouping by scanner reveals a substantially harder task. Under a leakage-controlled protocol, 11 modern architectures performed similarly, their internal ranking did not transfer to three external data sets, calibration achieved internally broke down under shift, and the attribution maps that best matched lesions were the least dependent on the trained weights. We release code, splits and model outputs so that future work on this data set can be compared under the same protocol.
+
+%% ------------------------------ BACK MATTER --------------------------
+\vspace{6pt}
+
+\supplementary{The following supporting information can be downloaded at: \linksupplementary{s1}, Figures S1--S4 and Tables S1--S17 (ablations A2--A6, pairwise and Bayesian tests, Friedman ranks, 298-slice official test, preprocessing and duplicate checks, harmonisation, confusion matrices, AISD by slice thickness, XAI curves and randomisation).}
+
+\authorcontributions{Conceptualization, O.K., M.Z. and A.G.Y.; methodology, O.K. and M.Z.; software, O.K.; validation, O.K. and S.K.; formal analysis, O.K., M.Z. and A.G.Y.; investigation, A.G.Y. and S.K.; data curation, M.Z.; writing---original draft preparation, O.K., M.Z., A.G.Y. and S.K.; writing---review and editing, O.K., M.Z., A.G.Y. and S.K.; visualization, O.K. and M.Z.; supervision, O.K. and M.Z.; project administration, O.K. and S.K. All authors have read and agreed to the published version of the manuscript.}
+
+\funding{This research received no external funding.}
+
+\institutionalreview{Ethical review and approval were not required for this study because it is a retrospective analysis of publicly available, fully anonymised data sets released by their providers for research use.}
+
+\informedconsent{Patient consent was waived because only publicly available, anonymised data sets were used.}
+
+\dataavailability{Code, figure and table scripts: GitHub \plan{URL} (MIT licence). Fold assignments, group identifiers, labels, temperatures, logits and result tables: Zenodo \plan{DOI} (CC BY 4.0). Images are not redistributed and are available from their providers: TEKNOFEST-2021 (Ministry of Health open-data portal), León NCCT (Zenodo), RSNA ICH (Kaggle), AISD (non-commercial licence).}
+
+\conflictsofinterest{The authors declare no conflicts of interest.}
+
+\abbreviations{Abbreviations}{
+The following abbreviations are used in this manuscript:\\
+
+\noindent
+\begin{tabular}{@{}ll}
+AUPRC & area under the precision--recall curve\\
+AUROC & area under the receiver operating characteristic curve\\
+CT & computed tomography\\
+CV & cross-validation\\
+ECE & expected calibration error\\
+NCCT & non-contrast computed tomography\\
+ViT & vision transformer\\
+XAI & explainable artificial intelligence
+\end{tabular}
+}
+
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\externalbibliography{yes}
+\bibliography{references}
+\PublishersNote{}
+\end{adjustwidth}
+\end{document}

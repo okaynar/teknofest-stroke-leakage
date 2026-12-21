@@ -1,0 +1,15 @@
+\begin{table}[H]
+\caption{Pretraining (A5): fine-tuning and linear probing of ImageNet-supervised, self-supervised (DINOv2, DINOv3) and radiology (RadImageNet) backbones (G1, hu3, 15 runs).\label{tab:s_pre5}}
+\footnotesize
+\begin{tabularx}{\textwidth}{Xccc}
+\toprule
+Backbone & Fine-tune macro-F1 & ECE (T) & Linear-probe macro-F1 \\
+\midrule
+ViT-S/16 & 0.942 $\pm$ 0.007 & 0.013 & 0.746 $\pm$ 0.020 \\
+DINOv3-S/16 & 0.935 $\pm$ 0.003 & 0.017 & 0.706 $\pm$ 0.020 \\
+DINOv2-S/14 & 0.927 $\pm$ 0.005 & 0.016 & 0.743 $\pm$ 0.016 \\
+ResNet-50 & 0.921 $\pm$ 0.013 & 0.017 & 0.591 $\pm$ 0.019 \\
+RadImageNet ResNet-50 & 0.914 $\pm$ 0.011 & 0.017 & 0.719 $\pm$ 0.013 \\
+\bottomrule
+\end{tabularx}
+\end{table}

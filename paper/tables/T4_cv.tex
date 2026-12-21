@@ -1,0 +1,23 @@
+\begin{table}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\caption{Grouped cross-validation on TEKNOFEST-2021 (G1 grouping, hu3 input, 224~px, weighted cross-entropy). Values are mean $\pm$ SD over 15 runs (5 outer folds $\times$ 3 seeds); ECE (15 bins) before and after temperature scaling (T).\label{tab:cv}}
+\small
+\begin{tabularx}{\fulllength}{llcccccc}
+\toprule
+Model & Family & Macro-F1 & Bal. acc. & AUROC & MCC & ECE & ECE (T) \\
+\midrule
+MaxViT-T & Hybrid & 0.948 $\pm$ 0.006 & 0.936 $\pm$ 0.009 & 0.993 $\pm$ 0.002 & 0.924 $\pm$ 0.007 & 0.027 & 0.015 \\
+ConvNeXtV2-T & CNN & 0.943 $\pm$ 0.005 & 0.936 $\pm$ 0.006 & 0.991 $\pm$ 0.002 & 0.916 $\pm$ 0.008 & 0.029 & 0.014 \\
+ViT-S/16 & Transformer & 0.942 $\pm$ 0.007 & 0.935 $\pm$ 0.010 & 0.992 $\pm$ 0.002 & 0.915 $\pm$ 0.011 & 0.028 & 0.013 \\
+Swin-T & Transformer & 0.941 $\pm$ 0.007 & 0.938 $\pm$ 0.005 & 0.992 $\pm$ 0.002 & 0.912 $\pm$ 0.011 & 0.029 & 0.013 \\
+CoAtNet-0 & Hybrid & 0.939 $\pm$ 0.003 & 0.932 $\pm$ 0.009 & 0.989 $\pm$ 0.001 & 0.910 $\pm$ 0.005 & 0.029 & 0.014 \\
+CAFormer-S18 & Hybrid & 0.938 $\pm$ 0.007 & 0.932 $\pm$ 0.007 & 0.990 $\pm$ 0.002 & 0.908 $\pm$ 0.009 & 0.028 & 0.014 \\
+DeiT~III-S & Transformer & 0.935 $\pm$ 0.008 & 0.927 $\pm$ 0.009 & 0.990 $\pm$ 0.003 & 0.906 $\pm$ 0.011 & 0.030 & 0.013 \\
+EfficientNetV2-S & CNN & 0.933 $\pm$ 0.010 & 0.918 $\pm$ 0.018 & 0.989 $\pm$ 0.002 & 0.901 $\pm$ 0.014 & 0.037 & 0.016 \\
+MambaVision-T & Hybrid & 0.931 $\pm$ 0.005 & 0.923 $\pm$ 0.007 & 0.987 $\pm$ 0.003 & 0.898 $\pm$ 0.008 & 0.031 & 0.017 \\
+DINOv2-S/14 & Transformer & 0.927 $\pm$ 0.005 & 0.919 $\pm$ 0.008 & 0.988 $\pm$ 0.002 & 0.894 $\pm$ 0.008 & 0.028 & 0.016 \\
+ResNet-50 & CNN & 0.921 $\pm$ 0.013 & 0.910 $\pm$ 0.019 & 0.984 $\pm$ 0.002 & 0.882 $\pm$ 0.016 & 0.038 & 0.017 \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}

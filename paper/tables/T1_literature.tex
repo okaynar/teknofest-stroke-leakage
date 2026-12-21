@@ -1,0 +1,26 @@
+\begin{table}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\caption{Published deep learning studies that train or test on the TEKNOFEST-2021 stroke data set. Values are copied from each paper's abstract or methods; ``slice'' means that slices, not patients or scans, were assigned to the splits. Acc., accuracy; F1, (macro-)F1; n.r., not reported in the paper.\label{tab:lit}}
+\footnotesize
+\begin{tabularx}{\fulllength}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.0cm}}
+\toprule
+Study & Task & Best model & Reported result & Split unit / validation & External test \\
+\midrule
+Koska et al.~\cite{koska2024} & Ischaemia vs. haemorrhage & MobileNetV2 & Acc. 0.91 & Slice; final-stage competition slices (150 + 150) as independent test & No \\
+Yelken and Ceylan~\cite{yelken2025} & 3-class & ViT + GAN augmentation & Acc. 99.06\%, F1 98.54\% & Slice; 5-fold CV (whether GAN augmentation preceded the fold split n.r.) & No \\
+Uygun and Demirhan~\cite{uygun2025} & 3-class; segmentation & Two-stage pipeline & $\approx$97\% (3-class test) & Slice; training and official test slices pooled (6951), random 80/20 & No \\
+Yanar et al.~\cite{yanar2025siu} & 3-class & MobileNet (lightweight) & F1 97.59\% & Slice; random 70/15/15 & No \\
+Aksoy et al.~\cite{aksoy2025} & 3-class & ResNet-18 & Acc. 95\% & Slice; stratified random 70/15/15, fixed seed & No \\
+Ghosh et al.~\cite{ghosh2026convnext} & 3-class & ConvNeXt-T & Acc. 97.02\%, F1 95.93\% & Slice; stratified random 80/10/10 & No \\
+Chowdhury and Mitu~\cite{chowdhury2026} & 3-class & ResNet-50 & Acc. 97.3\%, F1 96.1\% & Slice; random 70/15/15 + stratified 10-fold CV & No (binary test set left out) \\
+Das et al.~\cite{das2026strovigru} & 3-class & ViT + Bi-GRU & Acc. 94.06\%, F1 93.97\% & Slice; random 80/20 & No \\
+Adablanu et al.~\cite{adablanu2026} & Stroke vs. normal & Xception, focal loss & Acc. 99.08\%, AUC 0.9996 & Slice; stratified 65/15/20 & No \\
+Ramos and Sappa~\cite{ramos2026strokenext} & Detection; subtype & StrokeNeXt (2$\times$ConvNeXt) & Acc./F1 up to 0.988 & Slice; random 80/10/10 & No \\
+Tran et al.~\cite{tran2026dynunet} & 3-class + segmentation & DynU-Net & F1 96.73\% & Slice; image-wise random split & No \\
+Adegoke~\cite{adegoke2026} & Lesion segmentation & UNet++ (ResNet-34) & Sensitivity 87.3\% (any stroke) & Blocks of consecutive file numbers (4776/934/940) & Yes (independent NCCT set; infarcts not detected) \\
+Tsafack et al.~\cite{tsafack2026} & 3-class (ROI patches) & DWT + GLCM + MLP & Acc. 98.00\% on TEKNOFEST & Patient-grouped 5-fold CV on own cohort; TEKNOFEST as external & TEKNOFEST used as external set \\
+This study & 3-class & 11 architectures & see Tables~\ref{tab:cv}--\ref{tab:ext} & Near-duplicate groups (G1), 5-fold $\times$ 3 seeds, inner early stopping & Yes (León, RSNA, AISD) \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}

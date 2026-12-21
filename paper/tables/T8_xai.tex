@@ -1,0 +1,17 @@
+\begin{table}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\caption{Quantitative evaluation of attribution maps (11 models, seed 42, held-out folds). AUPRC: map--lesion overlap on lesion slices (chance = mean mask area, 0.016); mean over models (range). Faithfulness: number of comparisons (one deletion and one insertion per model) in which the method beats a random map (clustered bootstrap, Holm-adjusted $p<0.05$). Randomisation: share of maps keeping Spearman $\rho\geq0.5$ with the original map after 50\% top-down parameter randomisation (95\% CI); a high share means the method fails the sanity check.\label{tab:xai}}
+\small
+\begin{tabularx}{\fulllength}{Xccccc}
+\toprule
+& \multicolumn{2}{c}{AUPRC} & \multicolumn{2}{c}{Faithful vs. random} & Randomisation \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method (models) & TEKNOFEST & AISD & Tissue fill & Blur fill & $\rho\geq0.5$ (\%) \\
+\midrule
+Grad-CAM, CNN/hybrid (8) & 0.18 (0.09--0.30) & 0.10 (0.06--0.17) & 15/16 & 15/16 & 12 (8--16) \\
+Grad-CAM, ViT (3) & 0.10 (0.05--0.16) & 0.08 (0.05--0.11) & 3/6 & 6/6 & 12 (6--19) \\
+Chefer relevance (3) & 0.34 (0.23--0.44) & 0.17 (0.13--0.22) & 6/6 & 6/6 & 84 (77--92) \\
+Attention rollout (3) & 0.21 (0.12--0.27) & 0.06 (0.05--0.09) & 6/6 & 6/6 & 100 (100--100) \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}

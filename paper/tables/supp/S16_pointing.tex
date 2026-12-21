@@ -1,0 +1,20 @@
+\begin{table}[H]
+\caption{Localisation metrics of attribution maps on lesion slices: pointing-game hit rate (maximum of the map inside the mask), share of map energy inside the mask and map--mask AUPRC; mean over models (range).\label{tab:s_point}}
+\scriptsize
+\begin{tabularx}{\textwidth}{llXXX}
+\toprule
+Set & Method (models) & Pointing game & Energy in mask & AUPRC \\
+\midrule
+TEKNOFEST & Grad-CAM, CNN/hybrid (8) & 0.22 (0.10--0.38) & 0.05 (0.03--0.10) & 0.18 (0.09--0.30) \\
+TEKNOFEST & Grad-CAM, ViT (3) & 0.12 (0.04--0.22) & 0.03 (0.02--0.05) & 0.10 (0.05--0.16) \\
+TEKNOFEST & Chefer relevance (3) & 0.46 (0.27--0.61) & 0.10 (0.06--0.17) & 0.34 (0.23--0.44) \\
+TEKNOFEST & Attention rollout (3) & 0.23 (0.10--0.31) & 0.05 (0.04--0.05) & 0.21 (0.12--0.27) \\
+TEKNOFEST & Random map & 0.02 & 0.016 & 0.016 \\
+AISD & Grad-CAM, CNN/hybrid (8) & 0.13 (0.06--0.24) & 0.04 (0.02--0.07) & 0.10 (0.06--0.17) \\
+AISD & Grad-CAM, ViT (3) & 0.10 (0.06--0.16) & 0.03 (0.03--0.04) & 0.08 (0.05--0.11) \\
+AISD & Chefer relevance (3) & 0.22 (0.15--0.30) & 0.07 (0.05--0.11) & 0.17 (0.13--0.22) \\
+AISD & Attention rollout (3) & 0.03 (0.02--0.06) & 0.03 (0.03--0.03) & 0.06 (0.05--0.09) \\
+AISD & Random map & 0.02 & 0.015 & 0.016 \\
+\bottomrule
+\end{tabularx}
+\end{table}

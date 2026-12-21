@@ -1,0 +1,59 @@
+\scriptsize
+\begin{longtable}{llccccc}
+\caption{Harmonisation of external images (second external run). Head-scale harmonisation rescales each patient's head to the TEKNOFEST 90th-percentile head width (0.817 of the image); intensity harmonisation shifts AISD by 5.7 HU. Metric: León macro-F1, AISD AUROC of the seed ensemble; $\Delta$ = harmonised $-$ original with patient-clustered bootstrap 95\% CI.\label{tab:s_harm}}\\
+\toprule
+Harmonisation & Model & Original & Harmonised & $\Delta$ & 95\% CI & $p$ \\
+\midrule
+\endfirsthead
+\toprule
+Harmonisation & Model & Original & Harmonised & $\Delta$ & 95\% CI & $p$ \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+León: scale & CAFormer-S18 & 0.690 & 0.711 & +0.020 & [+0.001, +0.040] & 0.033 \\
+León: scale & CoAtNet-0 & 0.682 & 0.697 & +0.015 & [-0.015, +0.042] & 0.312 \\
+León: scale & ConvNeXtV2-T & 0.666 & 0.691 & +0.025 & [-0.004, +0.054] & 0.085 \\
+León: scale & DeiT~III-S & 0.649 & 0.688 & +0.039 & [+0.013, +0.066] & 0.007 \\
+León: scale & DINOv2-S/14 & 0.657 & 0.688 & +0.032 & [+0.007, +0.057] & 0.018 \\
+León: scale & EfficientNetV2-S & 0.622 & 0.629 & +0.006 & [-0.030, +0.041] & 0.690 \\
+León: scale & MambaVision-T & 0.659 & 0.692 & +0.033 & [+0.005, +0.064] & 0.027 \\
+León: scale & MaxViT-T & 0.659 & 0.692 & +0.033 & [+0.006, +0.060] & 0.013 \\
+León: scale & ResNet-50 & 0.624 & 0.620 & -0.004 & [-0.040, +0.029] & 0.824 \\
+León: scale & Swin-T & 0.663 & 0.699 & +0.036 & [+0.010, +0.064] & 0.007 \\
+León: scale & ViT-S/16 & 0.657 & 0.689 & +0.032 & [+0.001, +0.063] & 0.042 \\
+AISD: scale & CAFormer-S18 & 0.759 & 0.765 & +0.007 & [+0.001, +0.014] & 0.025 \\
+AISD: scale & CoAtNet-0 & 0.724 & 0.729 & +0.005 & [-0.003, +0.012] & 0.192 \\
+AISD: scale & ConvNeXtV2-T & 0.709 & 0.710 & +0.000 & [-0.007, +0.008] & 0.879 \\
+AISD: scale & DeiT~III-S & 0.727 & 0.736 & +0.009 & [+0.002, +0.017] & 0.004 \\
+AISD: scale & DINOv2-S/14 & 0.750 & 0.762 & +0.012 & [+0.006, +0.019] & 0.000 \\
+AISD: scale & EfficientNetV2-S & 0.667 & 0.661 & -0.006 & [-0.016, +0.005] & 0.275 \\
+AISD: scale & MambaVision-T & 0.734 & 0.736 & +0.002 & [-0.005, +0.009] & 0.558 \\
+AISD: scale & MaxViT-T & 0.708 & 0.709 & +0.001 & [-0.006, +0.009] & 0.725 \\
+AISD: scale & ResNet-50 & 0.667 & 0.658 & -0.008 & [-0.017, +0.001] & 0.080 \\
+AISD: scale & Swin-T & 0.740 & 0.747 & +0.007 & [-0.001, +0.015] & 0.069 \\
+AISD: scale & ViT-S/16 & 0.701 & 0.706 & +0.005 & [-0.003, +0.013] & 0.167 \\
+AISD: scale + intensity & CAFormer-S18 & 0.759 & 0.748 & -0.011 & [-0.019, -0.002] & 0.011 \\
+AISD: scale + intensity & CoAtNet-0 & 0.724 & 0.737 & +0.013 & [+0.003, +0.022] & 0.002 \\
+AISD: scale + intensity & ConvNeXtV2-T & 0.709 & 0.708 & -0.001 & [-0.009, +0.007] & 0.779 \\
+AISD: scale + intensity & DeiT~III-S & 0.727 & 0.742 & +0.015 & [+0.008, +0.023] & 0.000 \\
+AISD: scale + intensity & DINOv2-S/14 & 0.750 & 0.758 & +0.009 & [+0.001, +0.016] & 0.013 \\
+AISD: scale + intensity & EfficientNetV2-S & 0.667 & 0.673 & +0.006 & [-0.004, +0.017] & 0.228 \\
+AISD: scale + intensity & MambaVision-T & 0.734 & 0.733 & -0.001 & [-0.009, +0.007] & 0.797 \\
+AISD: scale + intensity & MaxViT-T & 0.708 & 0.730 & +0.022 & [+0.015, +0.030] & 0.000 \\
+AISD: scale + intensity & ResNet-50 & 0.667 & 0.639 & -0.027 & [-0.038, -0.016] & 0.000 \\
+AISD: scale + intensity & Swin-T & 0.740 & 0.736 & -0.004 & [-0.014, +0.006] & 0.440 \\
+AISD: scale + intensity & ViT-S/16 & 0.701 & 0.717 & +0.017 & [+0.009, +0.026] & 0.000 \\
+AISD: intensity only & CAFormer-S18 & 0.765 & 0.748 & -0.018 & [-0.024, -0.012] & 0.000 \\
+AISD: intensity only & CoAtNet-0 & 0.729 & 0.737 & +0.008 & [+0.003, +0.013] & 0.004 \\
+AISD: intensity only & ConvNeXtV2-T & 0.710 & 0.708 & -0.002 & [-0.006, +0.002] & 0.366 \\
+AISD: intensity only & DeiT~III-S & 0.736 & 0.742 & +0.006 & [+0.003, +0.010] & 0.000 \\
+AISD: intensity only & DINOv2-S/14 & 0.762 & 0.758 & -0.004 & [-0.008, +0.000] & 0.094 \\
+AISD: intensity only & EfficientNetV2-S & 0.661 & 0.673 & +0.012 & [+0.007, +0.017] & 0.000 \\
+AISD: intensity only & MambaVision-T & 0.736 & 0.733 & -0.003 & [-0.008, +0.002] & 0.277 \\
+AISD: intensity only & MaxViT-T & 0.709 & 0.730 & +0.021 & [+0.017, +0.025] & 0.000 \\
+AISD: intensity only & ResNet-50 & 0.658 & 0.639 & -0.019 & [-0.026, -0.011] & 0.000 \\
+AISD: intensity only & Swin-T & 0.747 & 0.736 & -0.011 & [-0.016, -0.006] & 0.000 \\
+AISD: intensity only & ViT-S/16 & 0.706 & 0.717 & +0.011 & [+0.007, +0.016] & 0.000 \\
+\end{longtable}
+\normalsize

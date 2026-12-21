@@ -1,0 +1,67 @@
+%% Supplementary Materials -- skeleton v0 (Journal of Imaging, MDPI)
+\documentclass[jimaging,supfile,submit,pdftex,moreauthors]{Definitions/mdpi}
+\firstpage{1}\pubvolume{1}\articlenumber{0}\pubyear{2027}\copyrightyear{2027}
+\Title{Protocol-Induced Leakage, Calibration and External Validity of Deep Learning for Three-Class Stroke Classification on the TEKNOFEST-2021 Brain CT Dataset}
+\Author{Oğuz Kaynar, Metin Zontul, Seda Karateke and Ahmet Gürkan Yüksek}
+\AuthorNames{Oğuz Kaynar, Metin Zontul, Seda Karateke and Ahmet Gürkan Yüksek}
+\definecolor{plan}{HTML}{4C6E8A}
+\definecolor{boxbg}{HTML}{EEF3F8}
+\newcommand{\plan}[1]{{\color{plan}\small\textit{[PLAN] #1}}}
+\newcommand{\figbox}[3]{%
+  \par\noindent\colorbox{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small
+  \textbf{#1.} #2\\[2pt]\footnotesize\texttt{Source: #3}}}\par\medskip}
+\usepackage{longtable}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\maketitle
+
+\section{Data set and preprocessing checks}
+\input{tables/supp/S1_test2}
+\input{tables/supp/S2_test298}
+\input{tables/supp/S3_preproc}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/figS1_tissue.png}
+\caption{Brain-tissue grey-level histograms after the common preprocessing. AISD is shifted upwards by about 14 grey levels relative to TEKNOFEST, León and RSNA.\label{fig:s_tissue}}
+\end{figure}
+\input{tables/supp/S4_dup}
+
+\section{Cross-validation statistics and selection effects}
+\input{tables/supp/S5_pairwise}
+\input{tables/supp/S6_friedman}
+\input{tables/supp/S7a_epoch}
+\input{tables/supp/S7b_winner}
+
+\section{Ablations and simulation}
+\input{tables/supp/S8_ablation}
+\input{tables/supp/S9_pretrain}
+\input{tables/supp/S10_rsnasim}
+
+\section{External validation}
+\input{tables/supp/S11_external}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/figS3_leon_confusion.png}
+\caption{Row-normalised confusion matrices on León.\label{fig:s_cm}}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/figS4_aisd_thickness.png}
+\caption{AISD performance by reconstructed slice thickness, read from the DICOM headers (groups with at least 10 patients). The released DICOM files contain reconstructions of 3--10~mm, whereas the data set description reports a slice thickness of 5~mm (Liang et al., 2021).\label{fig:s_thick}}
+\end{figure}
+\input{tables/supp/S12_harmon}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/figS2_harmonisation.png}
+\caption{Effect of harmonising external images, per model (patient-clustered bootstrap 95\% CI).\label{fig:s_harm}}
+\end{figure}
+\input{tables/supp/S13_repro}
+
+\section{Explainability}
+\input{tables/supp/S14_xai}
+\input{tables/supp/S16_pointing}
+
+\section{Reporting checklist}
+\input{tables/supp/S17_claim}
+\end{document}

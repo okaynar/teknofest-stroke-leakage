@@ -1,0 +1,21 @@
+\begin{table}[H]
+\caption{Official TEKNOFEST-2021 test set. Each seed contributes one ensemble (mean of the temperature-scaled probabilities of its five fold models); values are the mean over three seeds (range in parentheses). Main analysis: 295 slices; the clean subset (185 slices) keeps only test slices without a near-duplicate in the training set; 298 adds the three slices excluded in the competition.\label{tab:test}}
+\small
+\begin{tabularx}{\textwidth}{lcccc}
+\toprule
+Model & Macro-F1 (295) & Macro-F1 (clean, 185) & Macro-F1 (298) & ECE (295) \\
+\midrule
+MaxViT-T & 0.941 (0.935--0.947) & 0.938 & 0.942 & 0.028 \\
+ConvNeXtV2-T & 0.934 (0.930--0.937) & 0.932 & 0.933 & 0.031 \\
+ViT-S/16 & 0.931 (0.921--0.938) & 0.929 & 0.932 & 0.033 \\
+Swin-T & 0.928 (0.927--0.929) & 0.932 & 0.929 & 0.028 \\
+CoAtNet-0 & 0.941 (0.939--0.944) & 0.938 & 0.939 & 0.026 \\
+CAFormer-S18 & 0.938 (0.934--0.941) & 0.942 & 0.939 & 0.025 \\
+DeiT~III-S & 0.930 (0.923--0.942) & 0.927 & 0.931 & 0.027 \\
+EfficientNetV2-S & 0.902 (0.894--0.909) & 0.892 & 0.900 & 0.034 \\
+MambaVision-T & 0.929 (0.923--0.934) & 0.925 & 0.931 & 0.040 \\
+DINOv2-S/14 & 0.938 (0.934--0.942) & 0.937 & 0.939 & 0.030 \\
+ResNet-50 & 0.911 (0.908--0.915) & 0.913 & 0.909 & 0.026 \\
+\bottomrule
+\end{tabularx}
+\end{table}

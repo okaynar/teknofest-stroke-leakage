@@ -1,0 +1,16 @@
+\begin{table}[H]
+\caption{Change in cross-validated macro-F1 relative to the G1 protocol ($\Delta$ = protocol $-$ G1). Significance: Nadeau--Bengio corrected resampled $t$-test over 15 paired runs, $p<0.05$.\label{tab:leak}}
+\small
+\begin{tabularx}{\textwidth}{Xcccc}
+\toprule
+Protocol & Models & Mean $\Delta$ & Range of $\Delta$ & $p<0.05$ \\
+\midrule
+G0: random slice split & 11 & +0.015 & +0.011 to +0.020 & 4/11 \\
+L: overlay copies, all test slices & 3 & +0.039 & +0.034 to +0.042 & 3/3 \\
+L: original slices, copy in training & 3 & +0.020 & +0.019 to +0.022 & 2/3 \\
+L: original slices, copy not in training & 3 & +0.004 & +0.002 to +0.007 & 0/3 \\
+Gdevice: device-signature groups & 3 & -0.078 & -0.085 to -0.072 & 3/3 \\
+G1old: earlier, coarser grouping & 3 & -0.025 & -0.028 to -0.021 & 2/3 \\
+\bottomrule
+\end{tabularx}
+\end{table}

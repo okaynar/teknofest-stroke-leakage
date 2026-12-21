@@ -1,0 +1,23 @@
+\begin{table}[H]
+\begin{adjustwidth}{-\extralength}{0cm}
+\caption{External validation (grey PNG input; mean over 15 runs, temperature-scaled; near-empty slices excluded). Internal inner-split ECE was 0.011--0.018 for all models. Sens.: sensitivity for the target class.\label{tab:ext}}
+\small
+\begin{tabularx}{\fulllength}{lccccccccc}
+\toprule
+& \multicolumn{3}{c}{León (3-class)} & \multicolumn{3}{c}{RSNA (haemorrhage)} & \multicolumn{3}{c}{AISD (ischaemia)} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10} Model & Macro-F1 & AUROC & ECE & AUROC & Sens. & ECE & AUROC & Sens. & ECE \\
+\midrule
+MaxViT-T & 0.621 & 0.793 & 0.168 & 0.778 & 0.488 & 0.238 & 0.674 & 0.248 & 0.266 \\
+ConvNeXtV2-T & 0.629 & 0.804 & 0.162 & 0.786 & 0.479 & 0.246 & 0.684 & 0.273 & 0.251 \\
+ViT-S/16 & 0.621 & 0.805 & 0.140 & 0.769 & 0.455 & 0.252 & 0.672 & 0.255 & 0.256 \\
+Swin-T & 0.638 & 0.814 & 0.142 & 0.792 & 0.478 & 0.242 & 0.724 & 0.350 & 0.224 \\
+CoAtNet-0 & 0.642 & 0.817 & 0.128 & 0.768 & 0.465 & 0.250 & 0.694 & 0.293 & 0.240 \\
+CAFormer-S18 & 0.652 & 0.822 & 0.127 & 0.787 & 0.486 & 0.246 & 0.738 & 0.357 & 0.218 \\
+DeiT~III-S & 0.611 & 0.799 & 0.146 & 0.768 & 0.451 & 0.255 & 0.702 & 0.306 & 0.237 \\
+EfficientNetV2-S & 0.565 & 0.772 & 0.137 & 0.802 & 0.458 & 0.233 & 0.634 & 0.152 & 0.282 \\
+MambaVision-T & 0.629 & 0.806 & 0.173 & 0.782 & 0.481 & 0.251 & 0.698 & 0.301 & 0.239 \\
+DINOv2-S/14 & 0.626 & 0.813 & 0.161 & 0.774 & 0.473 & 0.244 & 0.717 & 0.331 & 0.230 \\
+ResNet-50 & 0.596 & 0.756 & 0.115 & 0.769 & 0.445 & 0.250 & 0.639 & 0.209 & 0.261 \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}

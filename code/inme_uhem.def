@@ -1,0 +1,23 @@
+Bootstrap: docker
+From: pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime
+
+# UHeM için tek konteyner: tüm modeller (MambaVision ve BiomedCLIP dahil), DICOM okuma, istatistik.
+# Oluşturma (giriş düğümünde CPU süresi sınırı varsa bir Slurm işi içinde):
+#   apptainer build inme_uhem.sif inme_uhem.def          (gerekirse --fakeroot)
+
+%environment
+    export CC=gcc
+    export PYTHONUNBUFFERED=1
+
+%post
+    # Triton (mamba_ssm çekirdekleri) çalışma anında C derleyicisi ister
+    (apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev && rm -rf /var/lib/apt/lists/*) \
+        || echo "GCC_KURULUM_HATASI"
+    pip install --no-cache-dir timm==1.0.30 "pandas<3" scikit-learn scipy pydicom pylibjpeg pylibjpeg-libjpeg \
+        pylibjpeg-openjpeg requests "transformers<5" einops packaging ninja wheel open_clip_torch
+    # Mamba: nvcc yok; torch 2.6 / CUDA 12 için önceden derlenmiş tekerlekler. --no-deps torch'u korur.
+    export CAUSAL_CONV1D_SKIP_CUDA_BUILD=TRUE MAMBA_SKIP_CUDA_BUILD=TRUE
+    pip install --no-cache-dir --no-deps --no-build-isolation "causal-conv1d==1.5.0.post8" || echo "CAUSAL_CONV1D_HATASI"
+    pip install --no-cache-dir --no-deps --no-build-isolation "mamba-ssm==2.2.4" || echo "MAMBA_HATASI"
+    pip install --no-cache-dir --no-deps mambavision || echo "MAMBAVISION_HATASI"
+    python -c "import torch, timm; print('TORCH', torch.__version__, 'CUDA', torch.version.cuda, 'timm', timm.__version__)"
