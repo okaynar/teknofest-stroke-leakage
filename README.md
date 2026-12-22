@@ -62,7 +62,11 @@ pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 
 ## Data on Zenodo (derived data only)
 
-Fold assignments and group ids, labels and exclusions, logits for every model, fold and seed (out-of-fold, official test, external), fitted temperatures, all result tables used by `make_tables_figures.py`, and the external slice ids with empty-slice flags and harmonisation parameters. DOI: to be added.
+Fold assignments and group ids, labels and exclusions, logits for every model, fold and seed (out-of-fold, official test, external), fitted temperatures, all result tables used by `make_tables_figures.py`, and the external slice ids with empty-slice flags and harmonisation parameters.
+
+The record also holds the trained weights (`en_iyi.pt`, PyTorch state dicts, about 16.6 GB) of the 165 grey-PNG models (11 architectures x 5 folds x 3 seeds) used for external validation and attribution analysis. Load them with `code/modeller.py` and `torch.load`. Weights of the HU-window runs were not stored; their logits reproduce every reported number.
+
+Zenodo record: https://doi.org/10.5281/zenodo.25516678
 
 ## Licence
 
