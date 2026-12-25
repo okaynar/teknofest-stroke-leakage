@@ -41,14 +41,14 @@ Comments and variable names in the code are in Turkish; `code/README_cluster.md`
 2. Build the container (`code/inme_uhem.def`) or install PyTorch 2.6 and timm 1.0.30.
 3. Prepare caches and folds: `python hazirla.py`, `python gruplama.py`.
 4. Train and evaluate: `python egitim.py ...`, `python degerlendir.py ...` (the Slurm scripts show the exact calls).
-5. Rebuild tables and figures from the logs (also released on Zenodo):
+5. Rebuild tables and figures from the logs released on Zenodo (https://doi.org/10.5281/zenodo.25516678):
 
 ```
-python code/make_tables_figures.py --veri <zenodo>/veri --xai-root <zenodo>/xai \
-       --xai-npz <zenodo>/xai/ornekler.npz --bolme code/bolme.csv --out paper
+mkdir zenodo && tar -xzf teknofest_stroke_leakage_data_v1.tar.gz -C zenodo
+python code/make_tables_figures.py --zenodo zenodo --out paper
 ```
 
-Run on the released logs, the script reproduces every generated table byte for byte (Table 1, the literature table, is written by hand).
+The script recomputes the attribution statistics (`paper/xai_summary/`) and rebuilds Tables 2-8, Supplementary Tables S1-S16 and Figures 1-7 and S1-S4; run on the Zenodo record, it reproduces every generated table byte for byte (Table 1, the literature table, and Table S17, the CLAIM checklist, are written by hand). Figure 8 shows CT slices, which are not redistributed; it is skipped unless an image file is passed with `--xai-npz`.
 
 ## Building the manuscript
 

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Rebuild the tables and figures of the manuscript from the analysis logs.
+"""Rebuild the tables and figures of the manuscript from the Zenodo record.
 
 Usage
-  python make_tables_figures.py --veri DATA_DIR --xai-root XAI_DIR --xai-npz ornekler.npz --bolme bolme.csv --out paper
+  tar -xzf teknofest_stroke_leakage_data_v1.tar.gz -C ZENODO_DIR      # from https://doi.org/10.5281/zenodo.25516678
+  python code/make_tables_figures.py --zenodo ZENODO_DIR --out paper  [--xai-npz ornekler.npz]
 
-DATA_DIR   folder with sonuclar/analiz/... (evaluation logs) and veri/dis/... (preprocessing summaries), as on Zenodo
-XAI_DIR    folder with .cache/xai/<model>/{maske_teknofest,maske_aisd,egri,akil}.csv and results/xai_{istatistik,akil_sagligi}.csv
-Outputs    <out>/tables/*.tex, <out>/tables/supp/*.tex and <out>/figures/*.png (600 dpi)
+ZENODO_DIR is the folder the data archive was extracted into (it contains sonuclar/, veri/ and kod/).
+Outputs: <out>/tables/*.tex, <out>/tables/supp/*.tex, <out>/figures/*.png (600 dpi) and
+<out>/xai_summary/xai_{istatistik,akil_sagligi}.csv (attribution statistics, recomputed here).
+Figure 8 shows CT slices and needs --xai-npz, which is not distributed (images are not redistributed);
+without it Figure 8 is skipped.
 
 The code is the cell sequence that produced the published tables and figures (notebook cells are marked below);
 the plotting helpers used interactively are replaced by plain matplotlib settings.
@@ -17,13 +20,20 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--veri", required=True); ap.add_argument("--xai-root", required=True)
-ap.add_argument("--xai-npz", required=True); ap.add_argument("--bolme", required=True); ap.add_argument("--out", default="paper")
+ap.add_argument("--zenodo", required=True, help="folder with the extracted Zenodo data archive")
+ap.add_argument("--out", default="paper"); ap.add_argument("--xai-npz", default=None, help="optional, Figure 8 only")
 _a = ap.parse_args()
-VERI, XAI_ROOT, XAI_NPZ, BOLME = _a.veri.rstrip("/"), _a.xai_root.rstrip("/"), _a.xai_npz, _a.bolme
-XAI_DIR = os.path.join(XAI_ROOT, ".cache", "xai")
+VERI = _a.zenodo.rstrip("/")
+BOLME = os.path.join(VERI, "kod", "bolme.csv")
+XAI_DIR = os.path.join(VERI, "sonuclar", "xai", "G1_png_gri_224_wce_dis2")
+KATLAR_G1 = os.path.join(VERI, "veri", "bolumler_v3", "teknofest", "katlar_G1.csv")
+XAI_NPZ = _a.xai_npz
+CODE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUT_TAB = os.path.join(_a.out, "tables"); OUT_SUPP = os.path.join(OUT_TAB, "supp"); FIG = os.path.join(_a.out, "figures")
-for d in (OUT_TAB, OUT_SUPP, FIG): os.makedirs(d, exist_ok=True)
+XAI_RES = os.path.join(_a.out, "xai_summary")
+for d in (OUT_TAB, OUT_SUPP, FIG, XAI_RES): os.makedirs(d, exist_ok=True)
+for p in (BOLME, XAI_DIR, KATLAR_G1, os.path.join(VERI, "sonuclar", "analiz")):
+    if not os.path.exists(p): raise SystemExit(f"not found: {p} (is --zenodo the folder the archive was extracted into?)")
 
 # ---- plain-matplotlib stand-ins for the interactive figure helpers
 def apply_figure_style(sizes=(9, 8, 7), **k):
@@ -171,7 +181,7 @@ write("T2_dataset","Slice counts per dataset and class after exclusions. Externa
       "tab:data","lXrrrr","Dataset & Role & $n$ & No stroke & Ischaemia & Haemorrhage", rows)
 
 # ---- T3 models
-src=open(sorted(glob.glob(VERI+"/**/ayarlar.py", recursive=True))[0]).read()
+src=open(os.path.join(CODE_DIR, "ayarlar.py")).read()
 mm=dict(re.findall(r'"(\w+)":\s*dict\((.*?)\),?\n', src))
 ana=["resnet50","effnetv2_s","convnextv2_t","coatnet_0","maxvit_t","caformer_s18","mambavision_t","vit_s","deit3_s","swin_t","dinov2_s"]
 rows=[]
@@ -440,6 +450,104 @@ axs[0].set_ylabel("External performance")
 # 3. Kendall tau and p for agreement between CV and external model rankings are copied from siralama.csv (reference cv_hu3, 11 models).
 # 4. Labels mark the best CV model and the best and worst external model.
 fig.savefig(os.path.join(FIG,"fig6_external.png"),dpi=600); check_figure(fig,os.path.join(FIG,"fig6_external.png"),final_width_in=7.2,min_pt=7); plt.close(fig)
+# ---------------------------------------------------------------- notebook cell 96 (attribution statistics)
+import os, glob, numpy as np, pandas as pd
+from scipy import stats
+D = XAI_DIR
+oku = lambda ad: pd.concat([pd.read_csv(f, dtype={"id": str}).assign(model=os.path.basename(os.path.dirname(f))) for f in glob.glob(f"{D}/*/{ad}.csv")])
+MT, MA, EG, AK = oku("maske_teknofest"), oku("maske_aisd"), oku("egri"), oku("akil")
+K = pd.read_csv(KATLAR_G1, dtype={"id": str})
+grup = dict(zip(K.id, K.grup.astype(str)))
+MT = MT[MT.alan > 0].assign(kume_=lambda d: d.id.map(grup))
+MA = MA[MA.alan > 0].assign(kume_=lambda d: d.id.str.split("_").str[0])
+EG = EG.assign(kume_=EG.id.map(grup)); AK = AK.assign(kume_=AK.id.map(grup))
+
+RNG = np.random.default_rng(2026); NB = 2000
+
+def kbs(d, c):
+    """Kümeli bootstrap: ortalama ve %95 GA (kümeler yeniden örneklenir)."""
+    d = np.asarray(d, float); c = np.asarray(c); ok = ~np.isnan(d); d, c = d[ok], c[ok]
+    u, inv = np.unique(c, return_inverse=True); s = np.bincount(inv, d); n = np.bincount(inv)
+    W = RNG.multinomial(len(u), np.full(len(u), 1 / len(u)), size=NB)
+    b = (W @ s) / (W @ n)
+    p = min(1.0, 2 * min((b <= 0).mean(), (b >= 0).mean()))
+    return d.mean(), np.percentile(b, 2.5), np.percentile(b, 97.5), p, len(d), len(u)
+
+satir = []
+def ekle(analiz, kume, karsilastirma, model, sonuc, olcut="auprc"):
+    m, lo, hi, p, n, nk = sonuc
+    satir.append(dict(analiz=analiz, kume=kume, olcut=olcut, model=model, karsilastirma=karsilastirma,
+                      fark=m, ga_alt=lo, ga_ust=hi, p_boot=p, n_kesit=n, n_kume=nk))
+
+# 1) ViT ailesinde yöntem karşılaştırması (eşli, aynı kesitler)
+for ad, M in [("teknofest", MT), ("aisd", MA)]:
+    for m in ["vit_s", "deit3_s", "dinov2_s"]:
+        P = M[M.model == m].pivot_table(index=["id", "kume_"], columns="yontem", values="auprc").reset_index()
+        for a, b in [("chefer", "gradcam"), ("chefer", "rollout"), ("rollout", "gradcam")]:
+            ekle("1_yontem", ad, f"{a} − {b}", m, kbs(P[a] - P[b], P.kume_))
+
+# 2) Model karşılaştırması: Grad-CAM (CNN/hibrit), her model aynı kesitleri açıklıyor
+G = MT[MT.yontem == "gradcam"].pivot_table(index=["id", "kume_"], columns="model", values="auprc").dropna()
+fr = stats.friedmanchisquare(*[G[c].values for c in G.columns])
+
+en = G.mean().idxmax()
+for c in G.columns:
+    if c != en: ekle("2_model_gradcam", "teknofest", f"{c} − {en}", c, kbs(G[c] - G[en], G.index.get_level_values("kume_")))
+# en iyi model-yöntem çifti (DINOv2 Chefer) ile ConvNeXtV2 Grad-CAM
+for ad, M in [("teknofest", MT), ("aisd", MA)]:
+    a = M[(M.model == "dinov2_s") & (M.yontem == "chefer")].set_index("id").auprc
+    b = M[(M.model == "convnextv2_t") & (M.yontem == "gradcam")].set_index(["id"])[["auprc", "kume_"]]
+    J = b.join(a.rename("a"), how="inner")
+    ekle("2_en_iyi", ad, "DINOv2 Chefer − ConvNeXtV2 Grad-CAM", "—", kbs(J.a - J.auprc, J.kume_))
+
+# 3) Doğru ↔ yanlış tahmin (TEKNOFEST): model başına ve havuzlanmış, Grad-CAM (ViT'de Chefer)
+def dogru_fark(M):
+    a = M[M.dogru].groupby("kume_").auprc; b = M[~M.dogru].groupby("kume_").auprc
+    # kümeli bootstrap: iki grubun ortalama farkı
+    d1, c1 = M[M.dogru].auprc.values, M[M.dogru].kume_.values
+    d0, c0 = M[~M.dogru].auprc.values, M[~M.dogru].kume_.values
+    u = np.unique(M.kume_.values); idx = {k: i for i, k in enumerate(u)}
+    i1 = np.array([idx[k] for k in c1]); i0 = np.array([idx[k] for k in c0])
+    s1, n1 = np.bincount(i1, d1, len(u)), np.bincount(i1, minlength=len(u)); s0, n0 = np.bincount(i0, d0, len(u)), np.bincount(i0, minlength=len(u))
+    W = RNG.multinomial(len(u), np.full(len(u), 1 / len(u)), size=NB)
+    b_ = (W @ s1) / (W @ n1) - (W @ s0) / np.maximum(W @ n0, 1e-9)
+    return d1.mean() - d0.mean(), np.percentile(b_, 2.5), np.percentile(b_, 97.5), min(1, 2 * min((b_ <= 0).mean(), (b_ >= 0).mean())), len(M), len(u)
+for m in sorted(MT.model.unique()):
+    yn = "chefer" if m in {"vit_s", "deit3_s", "dinov2_s"} else "gradcam"
+    for s in ["Iskemi", "Kanama"]:
+        M = MT[(MT.model == m) & (MT.yontem == yn) & (MT.sinif == s)]
+        ekle("3_dogru_yanlis", "teknofest", f"doğru − yanlış ({s}, {yn})", m, dogru_fark(M))
+
+# 4) Sadakat: yöntem − rastgele (doku dolgusu), model başına
+for dol in ["doku", "bulanik"]:
+    E = EG[EG.dolgu == dol].pivot_table(index=["model", "id", "kume_"], columns="yontem", values=["silme_auc", "ekleme_auc"])
+    for m in sorted(EG.model.unique()):
+        e = E.xs(m, level="model")
+        for yn in ["gradcam", "chefer", "rollout"]:
+            if ("silme_auc", yn) not in e or e[("silme_auc", yn)].isna().all(): continue
+            c = e.index.get_level_values("kume_")
+            ekle(f"4_sadakat_{dol}", "teknofest", f"{yn}: rastgele − yöntem (silme)", m, kbs(e[("silme_auc", "rastgele")] - e[("silme_auc", yn)], c), "silme_auc")
+            ekle(f"4_sadakat_{dol}", "teknofest", f"{yn}: yöntem − rastgele (ekleme)", m, kbs(e[("ekleme_auc", yn)] - e[("ekleme_auc", "rastgele")], c), "ekleme_auc")
+
+R = pd.DataFrame(satir)
+R["p_holm"] = np.nan
+for a, g in R.groupby("analiz"):
+    R.loc[g.index, "p_holm"] = np.minimum(1, np.maximum.accumulate((len(g) - np.arange(len(g))) * np.sort(g.p_boot.values))[np.argsort(np.argsort(g.p_boot.values))])
+
+# 5) Akıl sağlığı: %50 rastgeleleştirmede ρ ≥ 0,5 kalan kesit payı (yüksek = testi geçemiyor)
+AK["grup"] = np.where(AK.yontem == "gradcam", np.where(AK.model.isin(["vit_s", "deit3_s", "dinov2_s"]), "Grad-CAM (ViT)", "Grad-CAM (CNN/hibrit)"),
+                      AK.yontem.map({"chefer": "Chefer", "rollout": "Rollout"}))
+A5 = AK[AK.oran == 0.5]
+akil = []
+for g, H in A5.groupby("grup"):
+    v = (H.spearman >= 0.5).astype(float); na = H.spearman.isna()
+    b = [v.sample(frac=1, replace=True, random_state=i).mean() for i in range(1000)]
+    akil.append(dict(grup=g, n=len(H), pay_rho_0_5_ustu=v.mean(), ga_alt=np.percentile(b, 2.5), ga_ust=np.percentile(b, 97.5), nan_pay=na.mean(),
+                     rho_medyan=H.spearman.median()))
+AKL = pd.DataFrame(akil)
+od = XAI_RES
+R.round(4).to_csv(os.path.join(XAI_RES, "xai_istatistik.csv"), index=False); AKL.round(3).to_csv(os.path.join(XAI_RES, "xai_akil_sagligi.csv"), index=False)
+
 # ---------------------------------------------------------------- notebook cell 138
 import os
 import glob, numpy as np, pandas as pd, matplotlib.pyplot as plt
@@ -532,43 +640,46 @@ fig.legend(handles=el2, loc="lower right", bbox_to_anchor=(0.995, 0.0), ncol=2, 
 fig.savefig(os.path.join(FIG,"fig7_xai_summary.png"), dpi=600)
 check_figure(fig, os.path.join(FIG,"fig7_xai_summary.png"), final_width_in=7.2, min_pt=7)
 plt.close(fig)
-# ---------------------------------------------------------------- notebook cell 140
-import numpy as np, matplotlib.pyplot as plt
-from PIL import Image
-Z = np.load(XAI_NPZ)
-apply_figure_style(sizes=(9, 8, 7))
-ust = ["Ischaemia\ncorrect", "Ischaemia\ncorrect", "Ischaemia\nmisclassified", "Haemorrhage\ncorrect", "Haemorrhage\ncorrect",
-       "Haemorrhage\nmisclassified", "Ischaemia\ncorrect", "Ischaemia\ncorrect"]
-satir = [("CT + mask", None), ("ConvNeXtV2-T\nGrad-CAM", "convnextv2_t__gradcam"), ("DINOv2-S/14\nGrad-CAM", "dinov2_s__gradcam"),
-         ("DINOv2-S/14\nChefer", "dinov2_s__chefer"), ("DINOv2-S/14\nrollout", "dinov2_s__rollout")]
-n = len(Z["id"])
-fig, axs = plt.subplots(len(satir), n, figsize=(7.2, 5.0), gridspec_kw=dict(wspace=0.03, hspace=0.03, left=0.13, right=0.99, top=0.90, bottom=0.01))
-for j in range(n):
-    x = Z["x"][j]; m = Z["maske"][j]
-    for i, (ad, k) in enumerate(satir):
-        ax = axs[i, j]; ax.imshow(x, cmap="gray", vmin=0, vmax=255)
-        if k is not None:
-            h = np.asarray(Image.fromarray(Z[k][j]).resize((224, 224), Image.BILINEAR)) / 255.0
-            ax.imshow(np.ma.masked_less(h, 0.15), cmap="inferno", vmin=0, vmax=1, alpha=0.6)
-        ax.contour(m, levels=[0.5], colors="#00D5FF", linewidths=0.7)
-        ax.set_xticks([]); ax.set_yticks([])
-        for sp in ax.spines.values(): sp.set_visible(False)
-        if j == 0: ax.set_ylabel(ad, rotation=0, ha="right", va="center", fontsize=7, labelpad=4)
-    axs[0, j].set_title(ust[j], fontsize=7, pad=3)
-fig.text(0.13 + (0.99 - 0.13) * 6 / 8, 0.965, "External (AISD)", ha="left", fontsize=8)
-fig.text(0.13, 0.965, "TEKNOFEST held-out fold", ha="left", fontsize=8)
-# Methods: fig8_xai_examples.png
-# 1. Eight slices chosen by a fixed rule (not by eye): per class, TEKNOFEST held-out slices whose ConvNeXtV2-T Grad-CAM AUPRC lies closest to the group median (2 correct, 1 misclassified), plus 2 correctly classified AISD ischaemia slices.
-# 2. Maps from seed-42 fold models applied to their own held-out fold (TEKNOFEST) or to AISD; target class = true class.
-# 3. Maps stored at 64x64, bilinearly upsampled to 224x224, scaled to [0, 1] per slice; values below 0.15 left transparent.
-# 4. Cyan contour = expert lesion mask (TEKNOFEST overlay-derived; AISD DWI-derived).
-fig.savefig(os.path.join(FIG,"fig8_xai_examples.png"), dpi=600)
-check_figure(fig, os.path.join(FIG,"fig8_xai_examples.png"), final_width_in=7.2, min_pt=7, pictures=False)
-plt.close(fig)
+# ---------------------------------------------------------------- notebook cell 140 (Figure 8, optional)
+if XAI_NPZ and os.path.exists(XAI_NPZ):
+    import numpy as np, matplotlib.pyplot as plt
+    from PIL import Image
+    Z = np.load(XAI_NPZ)
+    apply_figure_style(sizes=(9, 8, 7))
+    ust = ["Ischaemia\ncorrect", "Ischaemia\ncorrect", "Ischaemia\nmisclassified", "Haemorrhage\ncorrect", "Haemorrhage\ncorrect",
+           "Haemorrhage\nmisclassified", "Ischaemia\ncorrect", "Ischaemia\ncorrect"]
+    satir = [("CT + mask", None), ("ConvNeXtV2-T\nGrad-CAM", "convnextv2_t__gradcam"), ("DINOv2-S/14\nGrad-CAM", "dinov2_s__gradcam"),
+             ("DINOv2-S/14\nChefer", "dinov2_s__chefer"), ("DINOv2-S/14\nrollout", "dinov2_s__rollout")]
+    n = len(Z["id"])
+    fig, axs = plt.subplots(len(satir), n, figsize=(7.2, 5.0), gridspec_kw=dict(wspace=0.03, hspace=0.03, left=0.13, right=0.99, top=0.90, bottom=0.01))
+    for j in range(n):
+        x = Z["x"][j]; m = Z["maske"][j]
+        for i, (ad, k) in enumerate(satir):
+            ax = axs[i, j]; ax.imshow(x, cmap="gray", vmin=0, vmax=255)
+            if k is not None:
+                h = np.asarray(Image.fromarray(Z[k][j]).resize((224, 224), Image.BILINEAR)) / 255.0
+                ax.imshow(np.ma.masked_less(h, 0.15), cmap="inferno", vmin=0, vmax=1, alpha=0.6)
+            ax.contour(m, levels=[0.5], colors="#00D5FF", linewidths=0.7)
+            ax.set_xticks([]); ax.set_yticks([])
+            for sp in ax.spines.values(): sp.set_visible(False)
+            if j == 0: ax.set_ylabel(ad, rotation=0, ha="right", va="center", fontsize=7, labelpad=4)
+        axs[0, j].set_title(ust[j], fontsize=7, pad=3)
+    fig.text(0.13 + (0.99 - 0.13) * 6 / 8, 0.965, "External (AISD)", ha="left", fontsize=8)
+    fig.text(0.13, 0.965, "TEKNOFEST held-out fold", ha="left", fontsize=8)
+    # Methods: fig8_xai_examples.png
+    # 1. Eight slices chosen by a fixed rule (not by eye): per class, TEKNOFEST held-out slices whose ConvNeXtV2-T Grad-CAM AUPRC lies closest to the group median (2 correct, 1 misclassified), plus 2 correctly classified AISD ischaemia slices.
+    # 2. Maps from seed-42 fold models applied to their own held-out fold (TEKNOFEST) or to AISD; target class = true class.
+    # 3. Maps stored at 64x64, bilinearly upsampled to 224x224, scaled to [0, 1] per slice; values below 0.15 left transparent.
+    # 4. Cyan contour = expert lesion mask (TEKNOFEST overlay-derived; AISD DWI-derived).
+    fig.savefig(os.path.join(FIG,"fig8_xai_examples.png"), dpi=600)
+    check_figure(fig, os.path.join(FIG,"fig8_xai_examples.png"), final_width_in=7.2, min_pt=7, pictures=False)
+    plt.close(fig)
+else:
+    print('Figure 8 skipped: --xai-npz not given (CT images are not redistributed)')
+
 # ---------------------------------------------------------------- notebook cell 142
 import pandas as pd
-W=XAI_ROOT
-s=pd.read_csv(W+"/results/xai_istatistik.csv"); a=pd.read_csv(W+"/results/xai_akil_sagligi.csv")
+s=pd.read_csv(os.path.join(XAI_RES, "xai_istatistik.csv")); a=pd.read_csv(os.path.join(XAI_RES, "xai_akil_sagligi.csv"))
 
 
 
@@ -618,7 +729,7 @@ for f in glob.glob(R+"/rsna_sim/*/A1_*.csv"): print(f.split("rsna_sim/")[1]); pr
 
 u=pd.read_csv(D2:=R+"/dis/G1_png_gri_224_wce_dis2/uyum_farki.csv"); print(u.groupby(["ozgun","uyumlu","olcut"]).size())
 import os
-eg=pd.read_csv(XAI_ROOT+"/.cache/xai/resnet50/egri.csv"); print(eg.columns.tolist()[:30])
+eg=pd.read_csv(os.path.join(XAI_DIR, "resnet50", "egri.csv")); print(eg.columns.tolist()[:30])
 for f in ["G1_hu3_224_ce","G1_hu3_224_wce_ls"]: print(pd.read_csv(f"{R}/teknofest/{f}/A1_G1_hu3_224_wce_vs_{f}.csv").round(3).to_string())
 
 
@@ -711,7 +822,7 @@ for s,met in [("leon","makro_f1"),("rsna_dis","auroc"),("aisd","auroc")]:
 tab("S13_repro","Reproducibility of two independent external-validation runs with identical settings (11 models, 15 runs each): absolute difference of mean external performance between runs and Pearson correlation of the model means.","tab:s_rep","Xccc","Set & Mean $|\\Delta|$ & Max $|\\Delta|$ & $r$",rows)
 c1=pd.read_csv(T+"G1_png_gri_224_wce_dis2/kosu_metrikleri.csv")
 print("dis2 CV run count", len(c1))
-W=XAI_ROOT; xs=pd.read_csv(W+"/results/xai_istatistik.csv")
+xs=pd.read_csv(os.path.join(XAI_RES, "xai_istatistik.csv"))
 tr={"rastgele − yöntem (silme)":"random $-$ method (deletion)","yöntem − rastgele (ekleme)":"method $-$ random (insertion)","doğru − yanlış":"correct $-$ wrong","Iskemi":"ischaemia","Kanama":"haemorrhage"}
 def trs(x):
     for a_,b_ in tr.items(): x=x.replace(a_,b_)
@@ -829,7 +940,6 @@ fig.legend(handles=[Line2D([],[],ls="",marker=FAMC[f][2],mfc=FAMC[f][0],mec=FAMC
 fig.savefig(os.path.join(FIG,"figS4_aisd_thickness.png"),dpi=600); check_figure(fig,os.path.join(FIG,"figS4_aisd_thickness.png"),final_width_in=6.0,min_pt=7); plt.close(fig)
 # ---------------------------------------------------------------- notebook cell 203
 import pandas as pd, glob, os
-W=XAI_ROOT
 oku=lambda ad: pd.concat([pd.read_csv(f).assign(model=os.path.basename(os.path.dirname(f))) for f in glob.glob(f"{XAI_DIR}/*/{ad}.csv")])
 MT=oku("maske_teknofest"); print(MT.columns.tolist())
 M=MT[(MT.alan>0)&(MT.yontem!="rastgele")]
